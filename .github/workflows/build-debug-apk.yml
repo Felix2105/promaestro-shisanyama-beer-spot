@@ -2,13 +2,14 @@ name: Build Debug APK
 
 on:
   push:
-    branches:
-      - main
+    branches: [ "main" ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  build-apk:
-    name: Assemble Debug APK
+  build:
     runs-on: ubuntu-latest
 
     steps:
@@ -18,21 +19,40 @@ jobs:
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
-          distribution: temurin
-          java-version: "17"
+          java-version: '17'
+          distribution: 'temurin'
 
-      - name: Setup Gradle & Generate Wrapper
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "8.5"
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
 
       - name: Build Debug APK
-        run: gradle assembleDebug --stacktrace
+        run: ./gradlew assembleDebug
 
-      - name: Upload Debug APK Artifact
+      - name: Prepare Release APK
+        run: |
+          mkdir -p release-assets
+          cp app/build/outputs/apk/debug/app-debug.apk release-assets/PSG-Shisanyama-ERP-latest.apk
+
+      - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
         with:
           name: psg-shisanyama-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-          retention-days: 14
+          path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish APK to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: PSG Shisanyama & Beer Spot ERP (Latest Build)
+          body: |
+            Automated Android APK build for **ProMaestro Solutions Group (PSG) Shisanyama & Beer Spot ERP**.
+            - **Commit:** ${{ github.sha }}
+            - **Download:** Tap `PSG-Shisanyama-ERP-latest.apk` below to install directly.
+          files: release-assets/PSG-Shisanyama-ERP-latest.apk
+          prerelease: false
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
