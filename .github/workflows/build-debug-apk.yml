@@ -24,12 +24,11 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
-
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
+        with:
+          gradle-version: '8.2'
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug
+        run: gradle assembleDebug --no-daemon
 
       - name: Prepare Release APK
         run: |
@@ -43,16 +42,14 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
 
       - name: Publish APK to GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: latest
-          name: PSG Shisanyama & Beer Spot ERP (Latest Build)
-          body: |
-            Automated Android APK build for **ProMaestro Solutions Group (PSG) Shisanyama & Beer Spot ERP**.
-            - **Commit:** ${{ github.sha }}
-            - **Download:** Tap `PSG-Shisanyama-ERP-latest.apk` below to install directly.
-          files: release-assets/PSG-Shisanyama-ERP-latest.apk
-          prerelease: false
-          make_latest: true
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest release-assets/PSG-Shisanyama-ERP-latest.apk --clobber
+          else
+            gh release create latest release-assets/PSG-Shisanyama-ERP-latest.apk \
+              --title "PSG Shisanyama & Beer Spot ERP (Latest Build)" \
+              --notes "Automated Android APK build for ProMaestro Solutions Group (PSG) Shisanyama & Beer Spot ERP." \
+              --latest
+          fi
