@@ -1,9 +1,14 @@
-name: Build Debug APK
+name: Build & Release APK
 
 on:
   push:
     branches: [ "main" ]
   workflow_dispatch:
+    inputs:
+      version_tag:
+        description: "Version tag (e.g. v1.1.0). Leave blank for auto tag."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -27,29 +32,123 @@ jobs:
         with:
           gradle-version: '8.2'
 
-      - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon
+      - name: Resolve release version tag
+        id: version
+        run: |
+          INPUT_TAG="${{ inputs.version_tag }}"
+          if [ -n "$INPUT_TAG" ]; then
+            TAG="$INPUT_TAG"
+          else
+            TAG="v1.0.${{ github.run_number }}"
+          fi
+          case "$TAG" in
+            v*) ;;
+            *) TAG="v${TAG}" ;;
+          esac
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
 
-      - name: Prepare Release APK
+      - name: Decode release keystore if configured
+        id: keystore
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            mkdir -p "$RUNNER_TEMP/keystore"
+            echo "$KS_B64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/keystore/release.jks"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build Debug and Release APKs
+        env:
+          KS_PATH: ${{ runner.temp }}/keystore/release.jks
+          KS_STORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KS_KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          IS_SIGNED: ${{ steps.keystore.outputs.signed }}
+        run: |
+          if [ "$IS_SIGNED" = "true" ]; then
+            gradle assembleDebug assembleRelease --no-daemon \
+              -PandroidKeystoreFile="$KS_PATH" \
+              -PandroidKeystorePassword="$KS_STORE_PASS" \
+              -PandroidKeyAlias="$KS_ALIAS" \
+              -PandroidKeyPassword="$KS_KEY_PASS"
+          else
+            echo "Keystore secret not set; building debug and release APKs."
+            gradle assembleDebug assembleRelease --no-daemon
+          fi
+
+      - name: Prepare release assets
+        id: assets
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+          IS_SIGNED: ${{ steps.keystore.outputs.signed }}
         run: |
           mkdir -p release-assets
-          cp app/build/outputs/apk/debug/app-debug.apk release-assets/PSG-Shisanyama-ERP-latest.apk
+          SIGNED_APK="app/build/outputs/apk/release/app-release.apk"
+          UNSIGNED_APK="app/build/outputs/apk/release/app-release-unsigned.apk"
+          DEBUG_APK="app/build/outputs/apk/debug/app-debug.apk"
 
-      - name: Upload Build Artifact
+          if [ -f "$SIGNED_APK" ] && [ "$IS_SIGNED" = "true" ]; then
+            SOURCE_APK="$SIGNED_APK"
+            SUFFIX="signed"
+          elif [ -f "$SIGNED_APK" ]; then
+            SOURCE_APK="$SIGNED_APK"
+            SUFFIX="release"
+          elif [ -f "$UNSIGNED_APK" ]; then
+            SOURCE_APK="$UNSIGNED_APK"
+            SUFFIX="release-unsigned"
+          else
+            SOURCE_APK="$DEBUG_APK"
+            SUFFIX="debug"
+          fi
+
+          VERSIONED_NAME="PSG-Shisanyama-ERP-${TAG}-${SUFFIX}.apk"
+          LATEST_NAME="PSG-Shisanyama-ERP-latest.apk"
+
+          cp "$SOURCE_APK" "release-assets/${VERSIONED_NAME}"
+          cp "$SOURCE_APK" "release-assets/${LATEST_NAME}"
+
+          echo "versioned_apk=release-assets/${VERSIONED_NAME}" >> "$GITHUB_OUTPUT"
+          echo "latest_apk=release-assets/${LATEST_NAME}" >> "$GITHUB_OUTPUT"
+          echo "apk_variant=${SUFFIX}" >> "$GITHUB_OUTPUT"
+
+      - name: Remove temporary keystore
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keystore"
+
+      - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: psg-shisanyama-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: psg-shisanyama-apks-${{ steps.version.outputs.tag }}
+          path: |
+            ${{ steps.assets.outputs.versioned_apk }}
+            app/build/outputs/apk/debug/app-debug.apk
 
-      - name: Publish APK to GitHub Release
+      - name: Publish Versioned Release & Update Latest Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.version.outputs.tag }}
+          VER_APK: ${{ steps.assets.outputs.versioned_apk }}
+          LAT_APK: ${{ steps.assets.outputs.latest_apk }}
+          VARIANT: ${{ steps.assets.outputs.apk_variant }}
         run: |
-          if gh release view latest >/dev/null 2>&1; then
-            gh release upload latest release-assets/PSG-Shisanyama-ERP-latest.apk --clobber
+          NOTES="Automated Android APK build (${VARIANT}) for ProMaestro Solutions Group (PSG) Shisanyama & Beer Spot ERP. Commit: ${{ github.sha }}"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$VER_APK" --clobber
           else
-            gh release create latest release-assets/PSG-Shisanyama-ERP-latest.apk \
+            gh release create "$TAG" "$VER_APK" \
+              --title "PSG Shisanyama & Beer Spot ERP (${TAG})" \
+              --notes "$NOTES"
+          fi
+
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest "$LAT_APK" --clobber
+          else
+            gh release create latest "$LAT_APK" \
               --title "PSG Shisanyama & Beer Spot ERP (Latest Build)" \
-              --notes "Automated Android APK build for ProMaestro Solutions Group (PSG) Shisanyama & Beer Spot ERP." \
+              --notes "$NOTES" \
               --latest
           fi
