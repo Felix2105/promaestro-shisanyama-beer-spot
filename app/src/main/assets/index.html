@@ -29,6 +29,23 @@
       padding-bottom: 84px;
     }
 
+    .ico {
+      width: 15px;
+      height: 15px;
+      display: inline-block;
+      vertical-align: -2px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .ico-sm { width: 13px; height: 13px; vertical-align: -2px; }
+    .ico-lg { width: 18px; height: 18px; vertical-align: -3px; }
+    .ico-gold { color: var(--gold); }
+
     .topbar {
       position: sticky;
       top: 0;
@@ -40,6 +57,25 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-emblem {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .brand-title {
@@ -60,10 +96,14 @@
       color: var(--gold);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 5px 10px;
+      padding: 6px 10px;
       font-size: 11px;
       font-weight: 700;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
     }
 
     .container {
@@ -107,6 +147,20 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+    }
+
+    .title-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kpi-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
     }
 
     .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; }
@@ -126,6 +180,10 @@
       font-weight: 700;
       font-size: 12px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
     }
 
     .btn-outline {
@@ -137,6 +195,10 @@
       font-weight: 700;
       font-size: 12px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
     }
 
     .btn-sm { padding: 6px 9px; font-size: 11px; }
@@ -183,9 +245,10 @@
     }
 
     .menu-item:active { transform: scale(0.98); border-color: var(--gold); }
+    .menu-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
     .menu-name { font-weight: 700; font-size: 13px; }
-    .menu-price { color: var(--gold); font-weight: 800; font-size: 13px; margin-top: 4px; }
-    .menu-stock { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .menu-price { color: var(--gold); font-weight: 800; font-size: 13px; margin-top: 5px; }
+    .menu-stock { font-size: 11px; color: var(--muted); margin-top: 2px; display: flex; align-items: center; gap: 4px; }
 
     .cart-line {
       display: flex;
@@ -213,7 +276,9 @@
     th { color: var(--gold); font-size: 11px; }
 
     .badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       padding: 2px 7px;
       border-radius: 999px;
       font-size: 10px;
@@ -248,11 +313,10 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
     }
 
     .nav-btn.active { color: var(--gold); }
-    .nav-icon { font-size: 15px; }
 
     .sop-item {
       display: flex;
@@ -272,12 +336,126 @@
   </style>
 </head>
 <body>
+  <!-- SVG ICON SPRITE -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+    <symbol id="i-crown" viewBox="0 0 24 24">
+      <path d="M3 18h18l1.5-10.5-5.5 4L12 5 7 11.5l-5.5-4L3 18z"/>
+      <path d="M3 21h18"/>
+    </symbol>
+    <symbol id="i-vat" viewBox="0 0 24 24">
+      <path d="M12 2l7 4v6c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-4z"/>
+      <path d="M9 14l6-6"/>
+      <circle cx="9.5" cy="9.5" r="1"/>
+      <circle cx="14.5" cy="14.5" r="1"/>
+    </symbol>
+    <symbol id="i-cash" viewBox="0 0 24 24">
+      <rect x="2" y="6" width="20" height="12" rx="2"/>
+      <circle cx="12" cy="12" r="2.5"/>
+      <path d="M6 12h.01M18 12h.01"/>
+    </symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24">
+      <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+      <polyline points="16 7 22 7 22 13"/>
+    </symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24">
+      <path d="M20 7H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+      <path d="M16 13h2"/>
+      <path d="M6 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/>
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24">
+      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+      <line x1="12" y1="9" x2="12" y2="13"/>
+      <line x1="12" y1="17" x2="12.01" y2="17"/>
+    </symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24">
+      <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1z"/>
+      <line x1="8" y1="8" x2="16" y2="8"/>
+      <line x1="8" y1="12" x2="16" y2="12"/>
+      <line x1="8" y1="16" x2="13" y2="16"/>
+    </symbol>
+    <symbol id="i-print" viewBox="0 0 24 24">
+      <polyline points="6 9 6 2 18 2 18 9"/>
+      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+      <rect x="6" y="14" width="12" height="8"/>
+    </symbol>
+    <symbol id="i-share" viewBox="0 0 24 24">
+      <circle cx="18" cy="5" r="3"/>
+      <circle cx="6" cy="12" r="3"/>
+      <circle cx="18" cy="19" r="3"/>
+      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+    </symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24">
+      <path d="M12 2c1.5 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.2-4.5 2.5-6-.2 2 .8 3 2 3-1-2.5 0-5 3-7z"/>
+    </symbol>
+    <symbol id="i-beer" viewBox="0 0 24 24">
+      <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+      <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/>
+      <line x1="6" y1="2" x2="6" y2="4"/>
+      <line x1="10" y1="2" x2="10" y2="4"/>
+      <line x1="14" y1="2" x2="14" y2="4"/>
+    </symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24">
+      <path d="M17 8h1a3 3 0 0 1 0 6h-1"/>
+      <path d="M5 8h12v9a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8z"/>
+      <line x1="4" y1="21" x2="18" y2="21"/>
+    </symbol>
+    <symbol id="i-box" viewBox="0 0 24 24">
+      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+      <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+      <line x1="12" y1="22.08" x2="12" y2="12"/>
+    </symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24">
+      <rect x="1" y="3" width="15" height="13" rx="1"/>
+      <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+      <circle cx="5.5" cy="18.5" r="2.5"/>
+      <circle cx="18.5" cy="18.5" r="2.5"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      <polyline points="9 12 11 14 15 10"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <polyline points="20 6 9 17 4 12"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <line x1="12" y1="5" x2="12" y2="19"/>
+      <line x1="5" y1="12" x2="19" y2="12"/>
+    </symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24">
+      <line x1="5" y1="12" x2="19" y2="12"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <polyline points="3 6 5 6 21 6"/>
+      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+      <path d="M10 11v6M14 11v6"/>
+    </symbol>
+    <symbol id="i-save" viewBox="0 0 24 24">
+      <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+      <polyline points="17 21 17 13 7 13 7 21"/>
+      <polyline points="7 3 7 8 15 8"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+      <polyline points="23 4 23 10 17 10"/>
+      <polyline points="1 20 1 14 7 14"/>
+      <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+    </symbol>
+  </svg>
+
   <div class="topbar">
-    <div>
-      <div class="brand-title">PSG GODMODE CEO</div>
-      <div class="brand-sub">ProMaestro Solutions Group PSG • Shisanyama & Beer Spot (E)</div>
+    <div class="brand-row">
+      <div class="brand-emblem">
+        <svg class="ico ico-lg"><use href="#i-crown"/></svg>
+      </div>
+      <div>
+        <div class="brand-title">PSG GODMODE CEO</div>
+        <div class="brand-sub">ProMaestro Solutions Group PSG • Shisanyama &amp; Beer Spot (E)</div>
+      </div>
     </div>
-    <button class="pill" id="vatToggleBtn" onclick="toggleVat()">VAT: OFF (0%)</button>
+    <button class="pill" id="vatToggleBtn" onclick="toggleVat()">
+      <svg class="ico ico-sm"><use href="#i-vat"/></svg>
+      <span id="vatLabelText">VAT: OFF (0%)</span>
+    </button>
   </div>
 
   <div class="container">
@@ -285,22 +463,34 @@
     <section id="view-ceo" class="view active">
       <div class="grid-2">
         <div class="card">
-          <div class="kpi-label">Gross Revenue</div>
+          <div class="kpi-head">
+            <span class="kpi-label">Gross Revenue</span>
+            <svg class="ico ico-gold"><use href="#i-cash"/></svg>
+          </div>
           <div class="kpi-value text-gold" id="kpiRevenue">E 0.00</div>
           <div class="kpi-sub" id="kpiTxCount">0 completed orders</div>
         </div>
         <div class="card">
-          <div class="kpi-label">Estimated Net Profit</div>
+          <div class="kpi-head">
+            <span class="kpi-label">Estimated Net Profit</span>
+            <svg class="ico text-ok"><use href="#i-trend"/></svg>
+          </div>
           <div class="kpi-value text-ok" id="kpiNetProfit">E 0.00</div>
           <div class="kpi-sub" id="kpiMargin">0.0% net margin</div>
         </div>
         <div class="card">
-          <div class="kpi-label">Cash vs MoMo / Card</div>
+          <div class="kpi-head">
+            <span class="kpi-label">Cash vs MoMo / Card</span>
+            <svg class="ico ico-gold"><use href="#i-wallet"/></svg>
+          </div>
           <div class="kpi-value" id="kpiCashSplit">E 0.00</div>
           <div class="kpi-sub" id="kpiDigitalSplit">MoMo/Card: E 0.00</div>
         </div>
         <div class="card">
-          <div class="kpi-label">Open Supplier Payables</div>
+          <div class="kpi-head">
+            <span class="kpi-label">Open Supplier Payables</span>
+            <svg class="ico text-warn"><use href="#i-truck"/></svg>
+          </div>
           <div class="kpi-value text-warn" id="kpiPayables">E 0.00</div>
           <div class="kpi-sub" id="kpiLowStock">0 low-stock items</div>
         </div>
@@ -308,23 +498,48 @@
 
       <div class="card">
         <div class="card-title">
-          <span>Executive Actions & Reports</span>
-          <span class="badge badge-ok" id="clockBadge">LIVE</span>
+          <span class="title-left">
+            <svg class="ico"><use href="#i-crown"/></svg>
+            <span>Executive Actions &amp; Reports</span>
+          </span>
+          <span class="badge badge-ok" id="clockBadge">
+            <svg class="ico ico-sm"><use href="#i-check"/></svg>
+            LIVE
+          </span>
         </div>
         <div class="row">
-          <button class="btn" onclick="switchView('pos')">Open POS Register</button>
-          <button class="btn-outline" onclick="printExecutiveReport()">Print / Save CEO Z-Report (PDF)</button>
-          <button class="btn-outline" onclick="shareExecutiveSummary()">Share CEO Brief</button>
+          <button class="btn" onclick="switchView('pos')">
+            <svg class="ico ico-sm"><use href="#i-receipt"/></svg>
+            <span>Open POS Register</span>
+          </button>
+          <button class="btn-outline" onclick="printExecutiveReport()">
+            <svg class="ico ico-sm"><use href="#i-print"/></svg>
+            <span>Print / Save CEO Z-Report (PDF)</span>
+          </button>
+          <button class="btn-outline" onclick="shareExecutiveSummary()">
+            <svg class="ico ico-sm"><use href="#i-share"/></svg>
+            <span>Share CEO Brief</span>
+          </button>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title">Low-Stock & Crate Alerts</div>
+        <div class="card-title">
+          <span class="title-left">
+            <svg class="ico text-warn"><use href="#i-alert"/></svg>
+            <span>Low-Stock &amp; Crate Alerts</span>
+          </span>
+        </div>
         <div id="ceoAlertsList" class="kpi-sub">All inventory items above reorder threshold.</div>
       </div>
 
       <div class="card">
-        <div class="card-title">Recent Transactions</div>
+        <div class="card-title">
+          <span class="title-left">
+            <svg class="ico"><use href="#i-receipt"/></svg>
+            <span>Recent Transactions</span>
+          </span>
+        </div>
         <div style="overflow-x:auto;">
           <table>
             <thead>
@@ -347,12 +562,15 @@
       <div class="grid-pos">
         <div class="card">
           <div class="card-title">
-            <span>Tap Item to Sell</span>
+            <span class="title-left">
+              <svg class="ico"><use href="#i-flame"/></svg>
+              <span>Tap Item to Sell</span>
+            </span>
             <select id="posCategoryFilter" style="width:auto;margin:0;padding:5px 8px;font-size:11px;" onchange="renderPosMenu()">
               <option value="ALL">All Categories</option>
-              <option value="Shisanyama">Shisanyama & Braai</option>
-              <option value="Beer & Cider">Beer & Cider</option>
-              <option value="Softs & Ice">Softs & Extras</option>
+              <option value="Shisanyama">Shisanyama &amp; Braai</option>
+              <option value="Beer & Cider">Beer &amp; Cider</option>
+              <option value="Softs & Ice">Softs &amp; Extras</option>
             </select>
           </div>
           <div class="menu-grid" id="posMenuGrid"></div>
@@ -360,8 +578,14 @@
 
         <div class="card">
           <div class="card-title">
-            <span>Active Order Ticket</span>
-            <button class="btn-outline btn-sm" onclick="clearCart()">Clear</button>
+            <span class="title-left">
+              <svg class="ico"><use href="#i-receipt"/></svg>
+              <span>Active Order Ticket</span>
+            </span>
+            <button class="btn-outline btn-sm" onclick="clearCart()">
+              <svg class="ico ico-sm"><use href="#i-trash"/></svg>
+              <span>Clear</span>
+            </button>
           </div>
           <div id="cartItemsList">
             <div class="kpi-sub">No items in current ticket.</div>
@@ -398,8 +622,14 @@
             </select>
 
             <div class="row">
-              <button class="btn" style="flex:1;" onclick="checkoutOrder(false)">Complete Sale</button>
-              <button class="btn-outline" style="flex:1;" onclick="checkoutOrder(true)">Sale + Print Receipt</button>
+              <button class="btn" style="flex:1;" onclick="checkoutOrder(false)">
+                <svg class="ico ico-sm"><use href="#i-check"/></svg>
+                <span>Complete Sale</span>
+              </button>
+              <button class="btn-outline" style="flex:1;" onclick="checkoutOrder(true)">
+                <svg class="ico ico-sm"><use href="#i-print"/></svg>
+                <span>Sale + Print</span>
+              </button>
             </div>
           </div>
         </div>
@@ -409,7 +639,12 @@
     <!-- 3. INVENTORY, CASES & DEPOSITS -->
     <section id="view-stock" class="view">
       <div class="card">
-        <div class="card-title">Add / Update Stock SKU</div>
+        <div class="card-title">
+          <span class="title-left">
+            <svg class="ico"><use href="#i-plus"/></svg>
+            <span>Add / Update Stock SKU</span>
+          </span>
+        </div>
         <div class="grid-2">
           <div>
             <label>Item Name</label>
@@ -418,9 +653,9 @@
           <div>
             <label>Category</label>
             <select id="skCategory">
-              <option value="Beer & Cider">Beer & Cider</option>
-              <option value="Shisanyama">Shisanyama & Braai</option>
-              <option value="Softs & Ice">Softs & Extras</option>
+              <option value="Beer & Cider">Beer &amp; Cider</option>
+              <option value="Shisanyama">Shisanyama &amp; Braai</option>
+              <option value="Softs & Ice">Softs &amp; Extras</option>
             </select>
           </div>
           <div>
@@ -436,7 +671,7 @@
             <input type="number" id="skQty" placeholder="24" />
           </div>
           <div>
-            <label>Case Pack Size & Deposit / Unit (E)</label>
+            <label>Case Pack Size &amp; Deposit / Unit (E)</label>
             <div class="row" style="gap:6px;">
               <input type="number" id="skCaseSize" placeholder="Case (e.g. 12)" style="margin-bottom:0;" />
               <input type="number" step="0.01" id="skDeposit" placeholder="Dep E (e.g. 2.00)" style="margin-bottom:0;" />
@@ -445,11 +680,19 @@
         </div>
         <label>Reorder Alert Threshold (Units)</label>
         <input type="number" id="skReorder" placeholder="10" />
-        <button class="btn" onclick="addStockItem()">Save SKU to Inventory</button>
+        <button class="btn" onclick="addStockItem()">
+          <svg class="ico ico-sm"><use href="#i-save"/></svg>
+          <span>Save SKU to Inventory</span>
+        </button>
       </div>
 
       <div class="card">
-        <div class="card-title">Live Cold-Room & Braai Stock</div>
+        <div class="card-title">
+          <span class="title-left">
+            <svg class="ico"><use href="#i-box"/></svg>
+            <span>Live Cold-Room &amp; Braai Stock</span>
+          </span>
+        </div>
         <div style="overflow-x:auto;">
           <table>
             <thead>
@@ -470,7 +713,12 @@
     <!-- 4. SUPPLIERS & WHOLESALE INVOICES -->
     <section id="view-suppliers" class="view">
       <div class="card">
-        <div class="card-title">Log Wholesale / Supplier Invoice</div>
+        <div class="card-title">
+          <span class="title-left">
+            <svg class="ico"><use href="#i-truck"/></svg>
+            <span>Log Wholesale / Supplier Invoice</span>
+          </span>
+        </div>
         <label>Supplier Name (e.g. Tarvens Liquor Wholesalers, Butchery)</label>
         <input type="text" id="supName" placeholder="Tarvens Liquor Wholesalers" />
 
@@ -491,18 +739,26 @@
             </select>
           </div>
           <div>
-            <label>Restock SKU & Add Cases (Optional)</label>
+            <label>Restock SKU &amp; Add Cases (Optional)</label>
             <div class="row" style="gap:6px;">
               <select id="supSkuSelect" style="margin-bottom:0;flex:1.4;"></select>
               <input type="number" id="supCasesAdd" placeholder="Cases" style="margin-bottom:0;flex:0.8;" />
             </div>
           </div>
         </div>
-        <button class="btn" onclick="addSupplierInvoice()">Record Invoice & Restock</button>
+        <button class="btn" onclick="addSupplierInvoice()">
+          <svg class="ico ico-sm"><use href="#i-box"/></svg>
+          <span>Record Invoice &amp; Restock</span>
+        </button>
       </div>
 
       <div class="card">
-        <div class="card-title">Supplier Ledger</div>
+        <div class="card-title">
+          <span class="title-left">
+            <svg class="ico"><use href="#i-receipt"/></svg>
+            <span>Supplier Ledger</span>
+          </span>
+        </div>
         <div style="overflow-x:auto;">
           <table>
             <thead>
@@ -522,7 +778,12 @@
     <!-- 5. SHIFT, SOPs & DATA VAULT -->
     <section id="view-ops" class="view">
       <div class="card">
-        <div class="card-title">Shift Cash Reconciliation & Expense Log</div>
+        <div class="card-title">
+          <span class="title-left">
+            <svg class="ico"><use href="#i-wallet"/></svg>
+            <span>Shift Cash Reconciliation &amp; Expense Log</span>
+          </span>
+        </div>
         <div class="grid-2">
           <div>
             <label>Opening Float (E)</label>
@@ -546,27 +807,52 @@
 
         <label>Log Operational Expense (Charcoal, Wood, Cleaning, Wages)</label>
         <div class="row" style="gap:6px;">
-          <input type="text" id="expDesc" placeholder="Braai charcoal & wood" style="margin-bottom:0;flex:1.4;" />
+          <input type="text" id="expDesc" placeholder="Braai charcoal &amp; wood" style="margin-bottom:0;flex:1.4;" />
           <input type="number" step="0.01" id="expAmt" placeholder="E 320" style="margin-bottom:0;flex:0.8;" />
-          <button class="btn" onclick="addExpense()">+ Add</button>
+          <button class="btn" onclick="addExpense()">
+            <svg class="ico ico-sm"><use href="#i-plus"/></svg>
+            <span>Add</span>
+          </button>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title">Daily CEO & Shift SOP Checklist</div>
+        <div class="card-title">
+          <span class="title-left">
+            <svg class="ico"><use href="#i-shield"/></svg>
+            <span>Daily CEO &amp; Shift SOP Checklist</span>
+          </span>
+        </div>
         <div id="sopList"></div>
       </div>
 
       <div class="card">
-        <div class="card-title">Data Vault (Backup & Restore)</div>
+        <div class="card-title">
+          <span class="title-left">
+            <svg class="ico"><use href="#i-save"/></svg>
+            <span>Data Vault (Backup &amp; Restore)</span>
+          </span>
+        </div>
         <div class="row">
-          <button class="btn" onclick="exportBackupJson()">Copy JSON Backup</button>
-          <button class="btn-outline" onclick="shareExecutiveSummary()">Share Backup via App</button>
-          <button class="btn-outline" onclick="resetDemoData()">Reset Default Catalog</button>
+          <button class="btn" onclick="exportBackupJson()">
+            <svg class="ico ico-sm"><use href="#i-save"/></svg>
+            <span>Copy JSON Backup</span>
+          </button>
+          <button class="btn-outline" onclick="shareExecutiveSummary()">
+            <svg class="ico ico-sm"><use href="#i-share"/></svg>
+            <span>Share Backup</span>
+          </button>
+          <button class="btn-outline" onclick="resetDemoData()">
+            <svg class="ico ico-sm"><use href="#i-refresh"/></svg>
+            <span>Reset Catalog</span>
+          </button>
         </div>
         <label style="margin-top:10px;">Paste JSON Backup to Restore</label>
         <textarea id="restoreJsonBox" rows="3" placeholder="Paste exported JSON backup here..."></textarea>
-        <button class="btn-outline" onclick="importBackupJson()">Restore Backup</button>
+        <button class="btn-outline" onclick="importBackupJson()">
+          <svg class="ico ico-sm"><use href="#i-refresh"/></svg>
+          <span>Restore Backup</span>
+        </button>
       </div>
     </section>
   </div>
@@ -574,23 +860,23 @@
   <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-view="ceo" onclick="switchView('ceo')">
-      <span class="nav-icon">👑</span>
+      <svg class="ico ico-lg"><use href="#i-crown"/></svg>
       <span>CEO</span>
     </button>
     <button class="nav-btn" data-view="pos" onclick="switchView('pos')">
-      <span class="nav-icon">🧾</span>
+      <svg class="ico ico-lg"><use href="#i-receipt"/></svg>
       <span>POS</span>
     </button>
     <button class="nav-btn" data-view="stock" onclick="switchView('stock')">
-      <span class="nav-icon">🍻</span>
+      <svg class="ico ico-lg"><use href="#i-beer"/></svg>
       <span>Stock</span>
     </button>
     <button class="nav-btn" data-view="suppliers" onclick="switchView('suppliers')">
-      <span class="nav-icon">🚚</span>
+      <svg class="ico ico-lg"><use href="#i-truck"/></svg>
       <span>Suppliers</span>
     </button>
     <button class="nav-btn" data-view="ops" onclick="switchView('ops')">
-      <span class="nav-icon">🛡️</span>
+      <svg class="ico ico-lg"><use href="#i-shield"/></svg>
       <span>Shift/SOP</span>
     </button>
   </nav>
@@ -625,6 +911,12 @@
     };
 
     let state = loadState();
+
+    function categoryIconId(cat) {
+      if (cat === "Shisanyama") return "i-flame";
+      if (cat === "Beer & Cider") return "i-beer";
+      return "i-cup";
+    }
 
     function loadState() {
       try {
@@ -670,7 +962,7 @@
     }
 
     function renderAll() {
-      document.getElementById("vatToggleBtn").textContent = state.vatEnabled ? "VAT: ON (15%)" : "VAT: OFF (0%)";
+      document.getElementById("vatLabelText").textContent = state.vatEnabled ? "VAT: ON (15%)" : "VAT: OFF (0%)";
       document.getElementById("cartVatRow").style.display = state.vatEnabled ? "flex" : "none";
       renderCeo();
       renderPosMenu();
@@ -712,10 +1004,10 @@
 
       const alertsEl = document.getElementById("ceoAlertsList");
       if (t.lowStockItems.length === 0) {
-        alertsEl.innerHTML = `<span class="text-ok">All items above reorder threshold.</span>`;
+        alertsEl.innerHTML = `<span class="text-ok"><svg class="ico ico-sm"><use href="#i-check"/></svg> All items above reorder threshold.</span>`;
       } else {
         alertsEl.innerHTML = t.lowStockItems.map(i =>
-          `<div style="margin-bottom:5px;"><span class="badge badge-bad">LOW</span> <strong>${escapeHtml(i.name)}</strong> — ${i.qty} units left (min ${i.reorder})</div>`
+          `<div style="margin-bottom:5px;"><span class="badge badge-bad"><svg class="ico ico-sm"><use href="#i-alert"/></svg> LOW</span> <strong>${escapeHtml(i.name)}</strong> — ${i.qty} units left (min ${i.reorder})</div>`
         ).join("");
       }
 
@@ -729,7 +1021,7 @@
             <td>${s.items.map(x => `${x.qty}× ${escapeHtml(x.name)}`).join(", ")}</td>
             <td><span class="badge badge-ok">${escapeHtml(s.method)}</span></td>
             <td><strong>${fmtE(s.total)}</strong></td>
-            <td><button class="btn-outline btn-sm" onclick="printReceiptById('${s.id}')">Print</button></td>
+            <td><button class="btn-outline btn-sm" onclick="printReceiptById('${s.id}')"><svg class="ico ico-sm"><use href="#i-print"/></svg> Print</button></td>
           </tr>
         `).join("");
       }
@@ -741,9 +1033,12 @@
       const list = state.stock.filter(i => filter === "ALL" || i.category === filter);
       grid.innerHTML = list.map(item => `
         <button class="menu-item" onclick="addToCart('${item.id}')">
-          <div class="menu-name">${escapeHtml(item.name)}</div>
+          <div class="menu-top">
+            <span class="menu-name">${escapeHtml(item.name)}</span>
+            <svg class="ico ico-gold"><use href="#${categoryIconId(item.category)}"/></svg>
+          </div>
           <div class="menu-price">${fmtE(item.price)}${item.deposit > 0 ? ` <span style="font-size:10px;color:var(--muted);">(+${fmtE(item.deposit)} dep)</span>` : ""}</div>
-          <div class="menu-stock">Stock: ${item.qty} units</div>
+          <div class="menu-stock"><svg class="ico ico-sm"><use href="#i-box"/></svg> Stock: ${item.qty} units</div>
         </button>
       `).join("");
     }
@@ -823,9 +1118,9 @@
               <span style="color:var(--muted);">${fmtE(item.price)} each</span>
             </div>
             <div class="row" style="gap:4px;">
-              <button class="btn-outline btn-sm" onclick="changeCartQty('${item.id}', -1)">-</button>
+              <button class="btn-outline btn-sm" onclick="changeCartQty('${item.id}', -1)"><svg class="ico ico-sm"><use href="#i-minus"/></svg></button>
               <span style="min-width:20px;text-align:center;font-weight:700;">${item.qty}</span>
-              <button class="btn-outline btn-sm" onclick="changeCartQty('${item.id}', 1)">+</button>
+              <button class="btn-outline btn-sm" onclick="changeCartQty('${item.id}', 1)"><svg class="ico ico-sm"><use href="#i-plus"/></svg></button>
             </div>
             <strong>${fmtE(item.price * item.qty)}</strong>
           </div>
@@ -926,14 +1221,14 @@
         const low = item.qty <= item.reorder;
         return `
           <tr>
-            <td><strong>${escapeHtml(item.name)}</strong><br><span style="color:var(--muted);font-size:10px;">${escapeHtml(item.category)}</span></td>
+            <td><strong><svg class="ico ico-sm ico-gold"><use href="#${categoryIconId(item.category)}"/></svg> ${escapeHtml(item.name)}</strong><br><span style="color:var(--muted);font-size:10px;">${escapeHtml(item.category)}</span></td>
             <td><span class="${low ? "text-bad" : "text-ok"}" style="font-weight:700;">${item.qty}</span>${cases}</td>
             <td>${fmtE(item.cost)} / <strong class="text-gold">${fmtE(item.price)}</strong></td>
             <td>${item.deposit > 0 ? fmtE(item.deposit) : "-"}</td>
             <td>
-              <button class="btn-outline btn-sm" onclick="adjustStock('${item.id}', -1)">-1</button>
-              <button class="btn-outline btn-sm" onclick="adjustStock('${item.id}', 1)">+1</button>
-              <button class="btn-outline btn-sm" onclick="adjustStock('${item.id}', ${item.caseSize})">+Case</button>
+              <button class="btn-outline btn-sm" onclick="adjustStock('${item.id}', -1)"><svg class="ico ico-sm"><use href="#i-minus"/></svg>1</button>
+              <button class="btn-outline btn-sm" onclick="adjustStock('${item.id}', 1)"><svg class="ico ico-sm"><use href="#i-plus"/></svg>1</button>
+              <button class="btn-outline btn-sm" onclick="adjustStock('${item.id}', ${item.caseSize})"><svg class="ico ico-sm"><use href="#i-box"/></svg>+Cs</button>
             </td>
           </tr>
         `;
@@ -991,10 +1286,10 @@
       const tbody = document.getElementById("supplierTableBody");
       tbody.innerHTML = state.suppliers.map(s => `
         <tr>
-          <td><strong>${escapeHtml(s.name)}</strong><br><span style="color:var(--muted);font-size:10px;">${escapeHtml(s.invoiceNo)}</span></td>
+          <td><strong><svg class="ico ico-sm ico-gold"><use href="#i-truck"/></svg> ${escapeHtml(s.name)}</strong><br><span style="color:var(--muted);font-size:10px;">${escapeHtml(s.invoiceNo)}</span></td>
           <td><strong>${fmtE(s.amount)}</strong></td>
           <td><span class="badge ${s.status === "Paid" ? "badge-ok" : "badge-warn"}">${s.status}</span></td>
-          <td><button class="btn-outline btn-sm" onclick="toggleSupplierStatus('${s.id}')">Mark ${s.status === "Paid" ? "Credit" : "Paid"}</button></td>
+          <td><button class="btn-outline btn-sm" onclick="toggleSupplierStatus('${s.id}')"><svg class="ico ico-sm"><use href="#i-refresh"/></svg> Mark ${s.status === "Paid" ? "Credit" : "Paid"}</button></td>
         </tr>
       `).join("");
     }
@@ -1058,7 +1353,7 @@
 
       const html = `
         <html><body style="font-family:monospace;padding:18px;color:#111;">
-          <h2 style="margin:0;">PSG SHISANYAMA & BEER SPOT</h2>
+          <h2 style="margin:0;">PSG SHISANYAMA &amp; BEER SPOT</h2>
           <div>ProMaestro Solutions Group PSG (Pty) Ltd</div>
           <div>Ref: ${escapeHtml(sale.ref)} | ${escapeHtml(sale.time)}</div>
           <div>Customer: ${escapeHtml(sale.customer)} | Pay: ${escapeHtml(sale.method)}</div>
