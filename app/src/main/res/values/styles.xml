@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.PSGShisanyama" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">#14141E</item>
+        <item name="android:statusBarColor">#14141E</item>
+        <item name="android:navigationBarColor">#14141E</item>
+    </style>
+</resources>
