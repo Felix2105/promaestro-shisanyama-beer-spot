@@ -35,13 +35,7 @@
       display: inline-block;
       vertical-align: -2px;
       flex-shrink: 0;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
     }
-
     .ico-sm { width: 13px; height: 13px; vertical-align: -2px; }
     .ico-lg { width: 18px; height: 18px; vertical-align: -3px; }
     .ico-gold { color: var(--gold); }
@@ -59,37 +53,9 @@
       gap: 8px;
     }
 
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .brand-emblem {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: var(--gold-dim);
-      border: 1px solid var(--border);
-      color: var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--gold);
-      letter-spacing: 0.4px;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .brand-row { display: flex; align-items: center; gap: 9px; }
+    .brand-title { font-size: 15px; font-weight: 800; color: var(--gold); letter-spacing: 0.4px; }
+    .brand-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     .pill {
       background: var(--gold-dim);
@@ -106,30 +72,13 @@
       cursor: pointer;
     }
 
-    .container {
-      padding: 12px;
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
+    .container { padding: 12px; max-width: 980px; margin: 0 auto; }
     .view { display: none; }
     .view.active { display: block; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .grid-pos {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 760px) {
-      .grid-pos { grid-template-columns: 1.3fr 1fr; }
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-pos { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 760px) { .grid-pos { grid-template-columns: 1.3fr 1fr; } }
 
     .card {
       background: var(--navy-card);
@@ -150,19 +99,8 @@
       gap: 8px;
     }
 
-    .title-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .kpi-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .title-left { display: inline-flex; align-items: center; gap: 6px; }
+    .kpi-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; }
     .kpi-value { font-size: 19px; font-weight: 800; margin-top: 4px; color: var(--white); }
     .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
@@ -202,13 +140,7 @@
     }
 
     .btn-sm { padding: 6px 9px; font-size: 11px; }
-
-    .row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     input, select, textarea {
       width: 100%;
@@ -221,19 +153,9 @@
       margin-bottom: 8px;
     }
 
-    label {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
+    label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
 
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
+    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .menu-item {
       background: var(--navy-elevated);
       border: 1px solid rgba(240, 200, 10, 0.25);
@@ -243,12 +165,10 @@
       color: var(--white);
       cursor: pointer;
     }
-
-    .menu-item:active { transform: scale(0.98); border-color: var(--gold); }
     .menu-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
     .menu-name { font-weight: 700; font-size: 13px; }
     .menu-price { color: var(--gold); font-weight: 800; font-size: 13px; margin-top: 5px; }
-    .menu-stock { font-size: 11px; color: var(--muted); margin-top: 2px; display: flex; align-items: center; gap: 4px; }
+    .menu-stock { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     .cart-line {
       display: flex;
@@ -260,19 +180,8 @@
       gap: 6px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-    }
-
-    th, td {
-      padding: 7px 5px;
-      text-align: left;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      vertical-align: middle;
-    }
-
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 7px 5px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: middle; }
     th { color: var(--gold); font-size: 11px; }
 
     .badge {
@@ -284,7 +193,6 @@
       font-size: 10px;
       font-weight: 700;
     }
-
     .badge-ok { background: rgba(39, 174, 96, 0.2); color: #58e392; }
     .badge-warn { background: rgba(243, 156, 18, 0.2); color: #ffc266; }
     .badge-bad { background: rgba(231, 76, 60, 0.22); color: #ff7b6b; }
@@ -315,10 +223,9 @@
       align-items: center;
       gap: 3px;
     }
-
     .nav-btn.active { color: var(--gold); }
 
-    .sop-item {
+    .sched-item {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -326,251 +233,104 @@
       border-bottom: 1px solid rgba(255,255,255,0.07);
       font-size: 12px;
     }
-
-    .sop-item input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin: 0;
-      accent-color: var(--gold);
-    }
+    .sched-item input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--gold); }
   </style>
 </head>
 <body>
-  <!-- SVG ICON SPRITE -->
-  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
-    <symbol id="i-crown" viewBox="0 0 24 24">
-      <path d="M3 18h18l1.5-10.5-5.5 4L12 5 7 11.5l-5.5-4L3 18z"/>
-      <path d="M3 21h18"/>
-    </symbol>
-    <symbol id="i-vat" viewBox="0 0 24 24">
-      <path d="M12 2l7 4v6c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-4z"/>
-      <path d="M9 14l6-6"/>
-      <circle cx="9.5" cy="9.5" r="1"/>
-      <circle cx="14.5" cy="14.5" r="1"/>
-    </symbol>
-    <symbol id="i-cash" viewBox="0 0 24 24">
-      <rect x="2" y="6" width="20" height="12" rx="2"/>
-      <circle cx="12" cy="12" r="2.5"/>
-      <path d="M6 12h.01M18 12h.01"/>
-    </symbol>
-    <symbol id="i-trend" viewBox="0 0 24 24">
-      <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
-      <polyline points="16 7 22 7 22 13"/>
-    </symbol>
-    <symbol id="i-wallet" viewBox="0 0 24 24">
-      <path d="M20 7H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
-      <path d="M16 13h2"/>
-      <path d="M6 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/>
-    </symbol>
-    <symbol id="i-alert" viewBox="0 0 24 24">
-      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-      <line x1="12" y1="9" x2="12" y2="13"/>
-      <line x1="12" y1="17" x2="12.01" y2="17"/>
-    </symbol>
-    <symbol id="i-receipt" viewBox="0 0 24 24">
-      <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1z"/>
-      <line x1="8" y1="8" x2="16" y2="8"/>
-      <line x1="8" y1="12" x2="16" y2="12"/>
-      <line x1="8" y1="16" x2="13" y2="16"/>
-    </symbol>
-    <symbol id="i-print" viewBox="0 0 24 24">
-      <polyline points="6 9 6 2 18 2 18 9"/>
-      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-      <rect x="6" y="14" width="12" height="8"/>
-    </symbol>
-    <symbol id="i-share" viewBox="0 0 24 24">
-      <circle cx="18" cy="5" r="3"/>
-      <circle cx="6" cy="12" r="3"/>
-      <circle cx="18" cy="19" r="3"/>
-      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
-      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-    </symbol>
-    <symbol id="i-flame" viewBox="0 0 24 24">
-      <path d="M12 2c1.5 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.2-4.5 2.5-6-.2 2 .8 3 2 3-1-2.5 0-5 3-7z"/>
-    </symbol>
-    <symbol id="i-beer" viewBox="0 0 24 24">
-      <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
-      <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/>
-      <line x1="6" y1="2" x2="6" y2="4"/>
-      <line x1="10" y1="2" x2="10" y2="4"/>
-      <line x1="14" y1="2" x2="14" y2="4"/>
-    </symbol>
-    <symbol id="i-cup" viewBox="0 0 24 24">
-      <path d="M17 8h1a3 3 0 0 1 0 6h-1"/>
-      <path d="M5 8h12v9a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8z"/>
-      <line x1="4" y1="21" x2="18" y2="21"/>
-    </symbol>
-    <symbol id="i-box" viewBox="0 0 24 24">
-      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-      <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-      <line x1="12" y1="22.08" x2="12" y2="12"/>
-    </symbol>
-    <symbol id="i-truck" viewBox="0 0 24 24">
-      <rect x="1" y="3" width="15" height="13" rx="1"/>
-      <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
-      <circle cx="5.5" cy="18.5" r="2.5"/>
-      <circle cx="18.5" cy="18.5" r="2.5"/>
-    </symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24">
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-      <polyline points="9 12 11 14 15 10"/>
-    </symbol>
-    <symbol id="i-check" viewBox="0 0 24 24">
-      <polyline points="20 6 9 17 4 12"/>
-    </symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24">
-      <line x1="12" y1="5" x2="12" y2="19"/>
-      <line x1="5" y1="12" x2="19" y2="12"/>
-    </symbol>
-    <symbol id="i-minus" viewBox="0 0 24 24">
-      <line x1="5" y1="12" x2="19" y2="12"/>
-    </symbol>
-    <symbol id="i-trash" viewBox="0 0 24 24">
-      <polyline points="3 6 5 6 21 6"/>
-      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
-      <path d="M10 11v6M14 11v6"/>
-    </symbol>
-    <symbol id="i-save" viewBox="0 0 24 24">
-      <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
-      <polyline points="17 21 17 13 7 13 7 21"/>
-      <polyline points="7 3 7 8 15 8"/>
-    </symbol>
-    <symbol id="i-refresh" viewBox="0 0 24 24">
-      <polyline points="23 4 23 10 17 10"/>
-      <polyline points="1 20 1 14 7 14"/>
-      <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
-    </symbol>
-  </svg>
-
   <div class="topbar">
     <div class="brand-row">
-      <div class="brand-emblem">
-        <svg class="ico ico-lg"><use href="#i-crown"/></svg>
-      </div>
+      <svg width="36" height="36" viewBox="0 0 108 108" aria-label="PSG Logo">
+        <rect x="4" y="4" width="100" height="100" rx="22" fill="#1c1c2b" stroke="#f0c80a" stroke-width="5"/>
+        <path d="M24 72L20 40l18 13 16-23 16 23 18-13-4 32H24z" fill="none" stroke="#f0c80a" stroke-width="6" stroke-linejoin="round"/>
+        <line x1="22" y1="81" x2="86" y2="81" stroke="#f0c80a" stroke-width="6" stroke-linecap="round"/>
+      </svg>
       <div>
         <div class="brand-title">PSG GODMODE CEO</div>
         <div class="brand-sub">ProMaestro Solutions Group PSG • Shisanyama &amp; Beer Spot (E)</div>
       </div>
     </div>
     <button class="pill" id="vatToggleBtn" onclick="toggleVat()">
-      <svg class="ico ico-sm"><use href="#i-vat"/></svg>
+      <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 4v6c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-4z"/><path d="M9 14l6-6"/></svg>
       <span id="vatLabelText">VAT: OFF (0%)</span>
     </button>
   </div>
 
   <div class="container">
-    <!-- 1. EXECUTIVE COCKPIT -->
-    <section id="view-ceo" class="view active">
+    <!-- 1. DASHBOARD -->
+    <section id="view-dashboard" class="view active">
       <div class="grid-2">
         <div class="card">
           <div class="kpi-head">
             <span class="kpi-label">Gross Revenue</span>
-            <svg class="ico ico-gold"><use href="#i-cash"/></svg>
+            <svg class="ico ico-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
           </div>
-          <div class="kpi-value text-gold" id="kpiRevenue">E 0.00</div>
-          <div class="kpi-sub" id="kpiTxCount">0 completed orders</div>
+          <div class="kpi-value text-gold" id="dashRevenue">E 0.00</div>
+          <div class="kpi-sub" id="dashTxCount">0 completed sales</div>
         </div>
         <div class="card">
           <div class="kpi-head">
-            <span class="kpi-label">Estimated Net Profit</span>
-            <svg class="ico text-ok"><use href="#i-trend"/></svg>
+            <span class="kpi-label">Net Profit</span>
+            <svg class="ico text-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
           </div>
-          <div class="kpi-value text-ok" id="kpiNetProfit">E 0.00</div>
-          <div class="kpi-sub" id="kpiMargin">0.0% net margin</div>
+          <div class="kpi-value text-ok" id="dashNet">E 0.00</div>
+          <div class="kpi-sub" id="dashMargin">0.0% margin</div>
         </div>
         <div class="card">
           <div class="kpi-head">
-            <span class="kpi-label">Cash vs MoMo / Card</span>
-            <svg class="ico ico-gold"><use href="#i-wallet"/></svg>
+            <span class="kpi-label">Open Customer Tabs</span>
+            <svg class="ico text-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
           </div>
-          <div class="kpi-value" id="kpiCashSplit">E 0.00</div>
-          <div class="kpi-sub" id="kpiDigitalSplit">MoMo/Card: E 0.00</div>
+          <div class="kpi-value text-warn" id="dashOpenTabs">E 0.00</div>
+          <div class="kpi-sub" id="dashTabCount">0 open tabs</div>
         </div>
         <div class="card">
           <div class="kpi-head">
-            <span class="kpi-label">Open Supplier Payables</span>
-            <svg class="ico text-warn"><use href="#i-truck"/></svg>
+            <span class="kpi-label">Low Stock Alerts</span>
+            <svg class="ico text-bad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           </div>
-          <div class="kpi-value text-warn" id="kpiPayables">E 0.00</div>
-          <div class="kpi-sub" id="kpiLowStock">0 low-stock items</div>
+          <div class="kpi-value" id="dashLowStock">0</div>
+          <div class="kpi-sub" id="dashSchedDone">0/0 shift tasks done</div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-title">
           <span class="title-left">
-            <svg class="ico"><use href="#i-crown"/></svg>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
             <span>Executive Actions &amp; Reports</span>
-          </span>
-          <span class="badge badge-ok" id="clockBadge">
-            <svg class="ico ico-sm"><use href="#i-check"/></svg>
-            LIVE
           </span>
         </div>
         <div class="row">
-          <button class="btn" onclick="switchView('pos')">
-            <svg class="ico ico-sm"><use href="#i-receipt"/></svg>
-            <span>Open POS Register</span>
-          </button>
-          <button class="btn-outline" onclick="printExecutiveReport()">
-            <svg class="ico ico-sm"><use href="#i-print"/></svg>
-            <span>Print / Save CEO Z-Report (PDF)</span>
-          </button>
-          <button class="btn-outline" onclick="shareExecutiveSummary()">
-            <svg class="ico ico-sm"><use href="#i-share"/></svg>
-            <span>Share CEO Brief</span>
-          </button>
+          <button class="btn" onclick="switchView('pos')">Open POS</button>
+          <button class="btn-outline" onclick="printPnLReport()">Print / Save P&amp;L (PDF)</button>
+          <button class="btn-outline" onclick="shareSummary()">Share CEO Brief</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title">
-          <span class="title-left">
-            <svg class="ico text-warn"><use href="#i-alert"/></svg>
-            <span>Low-Stock &amp; Crate Alerts</span>
-          </span>
-        </div>
-        <div id="ceoAlertsList" class="kpi-sub">All inventory items above reorder threshold.</div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span class="title-left">
-            <svg class="ico"><use href="#i-receipt"/></svg>
-            <span>Recent Transactions</span>
-          </span>
-        </div>
+        <div class="card-title"><span>Recent Sales</span></div>
         <div style="overflow-x:auto;">
           <table>
             <thead>
-              <tr>
-                <th>Time / Ref</th>
-                <th>Items</th>
-                <th>Method</th>
-                <th>Total (E)</th>
-                <th>Receipt</th>
-              </tr>
+              <tr><th>Ref / Time</th><th>Items</th><th>Pay</th><th>Total</th><th>Receipt</th></tr>
             </thead>
-            <tbody id="recentSalesBody"></tbody>
+            <tbody id="dashRecentSales"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- 2. POS & RECEIPT ENGINE -->
+    <!-- 2. POS -->
     <section id="view-pos" class="view">
       <div class="grid-pos">
         <div class="card">
           <div class="card-title">
-            <span class="title-left">
-              <svg class="ico"><use href="#i-flame"/></svg>
-              <span>Tap Item to Sell</span>
-            </span>
-            <select id="posCategoryFilter" style="width:auto;margin:0;padding:5px 8px;font-size:11px;" onchange="renderPosMenu()">
-              <option value="ALL">All Categories</option>
-              <option value="Shisanyama">Shisanyama &amp; Braai</option>
+            <span>Tap Item to Add</span>
+            <select id="posCategoryFilter" style="width:auto;margin:0;padding:5px 8px;font-size:11px;" onchange="renderPOS()">
+              <option value="ALL">All</option>
+              <option value="Shisanyama">Shisanyama</option>
               <option value="Beer & Cider">Beer &amp; Cider</option>
-              <option value="Softs & Ice">Softs &amp; Extras</option>
+              <option value="Softs & Ice">Softs &amp; Ice</option>
             </select>
           </div>
           <div class="menu-grid" id="posMenuGrid"></div>
@@ -578,345 +338,177 @@
 
         <div class="card">
           <div class="card-title">
-            <span class="title-left">
-              <svg class="ico"><use href="#i-receipt"/></svg>
-              <span>Active Order Ticket</span>
-            </span>
-            <button class="btn-outline btn-sm" onclick="clearCart()">
-              <svg class="ico ico-sm"><use href="#i-trash"/></svg>
-              <span>Clear</span>
-            </button>
+            <span>Order Ticket</span>
+            <button class="btn-outline btn-sm" onclick="clearCart()">Clear</button>
           </div>
-          <div id="cartItemsList">
-            <div class="kpi-sub">No items in current ticket.</div>
-          </div>
-
+          <div id="cartLines"></div>
           <div style="margin-top:10px;border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;">
             <div class="row" style="justify-content:space-between;font-size:12px;">
-              <span>Subtotal</span>
-              <strong id="cartSubtotal">E 0.00</strong>
+              <span>Subtotal</span><strong id="cartSubtotal">E 0.00</strong>
             </div>
             <div class="row" style="justify-content:space-between;font-size:12px;margin-top:4px;">
-              <span>Returnable Bottle/Crate Deposit</span>
-              <strong id="cartDeposit">E 0.00</strong>
+              <span>Bottle/Crate Deposit</span><strong id="cartDeposit">E 0.00</strong>
             </div>
             <div class="row" style="justify-content:space-between;font-size:12px;margin-top:4px;" id="cartVatRow">
-              <span>VAT (15%)</span>
-              <strong id="cartVat">E 0.00</strong>
+              <span>VAT (15%)</span><strong id="cartVat">E 0.00</strong>
             </div>
             <div class="row" style="justify-content:space-between;font-size:16px;font-weight:800;color:var(--gold);margin-top:6px;">
-              <span>TOTAL DUE</span>
-              <span id="cartTotal">E 0.00</span>
+              <span>TOTAL</span><span id="cartTotal">E 0.00</span>
             </div>
           </div>
 
           <div style="margin-top:10px;">
-            <label>Customer / Table Ref (Optional)</label>
-            <input type="text" id="posCustomerRef" placeholder="e.g. VIP Table 4 / Walk-in" />
-
-            <label>Payment Method</label>
+            <label>Customer / Tab Name</label>
+            <input type="text" id="posCustomer" placeholder="e.g. Table 2 / Sibusiso" />
+            <label>Payment / Tab Option</label>
             <select id="posPayMethod">
-              <option value="Cash">Cash (Lilangeni)</option>
-              <option value="MoMo">MTN MoMo / Mobile Money</option>
-              <option value="Card/EFT">Card / Bank EFT</option>
+              <option value="Cash">Cash</option>
+              <option value="MoMo">MoMo</option>
+              <option value="Card">Card / EFT</option>
+              <option value="Tab">Open Customer Tab (Credit)</option>
             </select>
-
             <div class="row">
-              <button class="btn" style="flex:1;" onclick="checkoutOrder(false)">
-                <svg class="ico ico-sm"><use href="#i-check"/></svg>
-                <span>Complete Sale</span>
-              </button>
-              <button class="btn-outline" style="flex:1;" onclick="checkoutOrder(true)">
-                <svg class="ico ico-sm"><use href="#i-print"/></svg>
-                <span>Sale + Print</span>
-              </button>
+              <button class="btn" style="flex:1;" onclick="checkout(false)">Complete</button>
+              <button class="btn-outline" style="flex:1;" onclick="checkout(true)">Complete + Print</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. INVENTORY, CASES & DEPOSITS -->
-    <section id="view-stock" class="view">
+    <!-- 3. INVENTORY -->
+    <section id="view-inventory" class="view">
       <div class="card">
-        <div class="card-title">
-          <span class="title-left">
-            <svg class="ico"><use href="#i-plus"/></svg>
-            <span>Add / Update Stock SKU</span>
-          </span>
-        </div>
+        <div class="card-title"><span>Add Inventory SKU</span></div>
         <div class="grid-2">
-          <div>
-            <label>Item Name</label>
-            <input type="text" id="skName" placeholder="e.g. Castle Lite Quart 750ml" />
-          </div>
+          <div><label>Name</label><input type="text" id="invName" placeholder="Castle Lite Quart" /></div>
           <div>
             <label>Category</label>
-            <select id="skCategory">
+            <select id="invCat">
               <option value="Beer & Cider">Beer &amp; Cider</option>
-              <option value="Shisanyama">Shisanyama &amp; Braai</option>
-              <option value="Softs & Ice">Softs &amp; Extras</option>
+              <option value="Shisanyama">Shisanyama</option>
+              <option value="Softs & Ice">Softs &amp; Ice</option>
             </select>
           </div>
-          <div>
-            <label>Unit Sell Price (E)</label>
-            <input type="number" step="0.01" id="skPrice" placeholder="28.00" />
-          </div>
-          <div>
-            <label>Unit Cost / COGS (E)</label>
-            <input type="number" step="0.01" id="skCost" placeholder="19.50" />
-          </div>
-          <div>
-            <label>Loose Units in Stock</label>
-            <input type="number" id="skQty" placeholder="24" />
-          </div>
-          <div>
-            <label>Case Pack Size &amp; Deposit / Unit (E)</label>
+          <div><label>Sell Price (E)</label><input type="number" step="0.01" id="invPrice" placeholder="28.00" /></div>
+          <div><label>Unit Cost (E)</label><input type="number" step="0.01" id="invCost" placeholder="19.50" /></div>
+          <div><label>Stock Qty</label><input type="number" id="invQty" placeholder="24" /></div>
+          <div><label>Case Size &amp; Deposit (E)</label>
             <div class="row" style="gap:6px;">
-              <input type="number" id="skCaseSize" placeholder="Case (e.g. 12)" style="margin-bottom:0;" />
-              <input type="number" step="0.01" id="skDeposit" placeholder="Dep E (e.g. 2.00)" style="margin-bottom:0;" />
+              <input type="number" id="invCase" placeholder="12" style="margin-bottom:0;" />
+              <input type="number" step="0.01" id="invDep" placeholder="2.50" style="margin-bottom:0;" />
             </div>
           </div>
         </div>
-        <label>Reorder Alert Threshold (Units)</label>
-        <input type="number" id="skReorder" placeholder="10" />
-        <button class="btn" onclick="addStockItem()">
-          <svg class="ico ico-sm"><use href="#i-save"/></svg>
-          <span>Save SKU to Inventory</span>
-        </button>
+        <button class="btn" onclick="addInventoryItem()">Save SKU</button>
       </div>
 
       <div class="card">
-        <div class="card-title">
-          <span class="title-left">
-            <svg class="ico"><use href="#i-box"/></svg>
-            <span>Live Cold-Room &amp; Braai Stock</span>
-          </span>
-        </div>
+        <div class="card-title"><span>Stock &amp; Crate Ledger</span></div>
         <div style="overflow-x:auto;">
           <table>
             <thead>
-              <tr>
-                <th>Item</th>
-                <th>Units (Cases)</th>
-                <th>Cost / Sell</th>
-                <th>Dep (E)</th>
-                <th>Quick Adjust</th>
-              </tr>
+              <tr><th>Item</th><th>Qty (Cases)</th><th>Cost / Sell</th><th>Adjust</th></tr>
             </thead>
-            <tbody id="stockTableBody"></tbody>
+            <tbody id="inventoryBody"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- 4. SUPPLIERS & WHOLESALE INVOICES -->
-    <section id="view-suppliers" class="view">
+    <!-- 4. CRM & OPEN TABS -->
+    <section id="view-crm" class="view">
       <div class="card">
-        <div class="card-title">
-          <span class="title-left">
-            <svg class="ico"><use href="#i-truck"/></svg>
-            <span>Log Wholesale / Supplier Invoice</span>
-          </span>
-        </div>
-        <label>Supplier Name (e.g. Tarvens Liquor Wholesalers, Butchery)</label>
-        <input type="text" id="supName" placeholder="Tarvens Liquor Wholesalers" />
-
-        <div class="grid-2">
-          <div>
-            <label>Invoice / Reference #</label>
-            <input type="text" id="supInvoiceNo" placeholder="INV-2026-104" />
-          </div>
-          <div>
-            <label>Invoice Amount (E)</label>
-            <input type="number" step="0.01" id="supAmount" placeholder="4500.00" />
-          </div>
-          <div>
-            <label>Payment Status</label>
-            <select id="supStatus">
-              <option value="Paid">Paid</option>
-              <option value="Credit">Credit (Payable)</option>
-            </select>
-          </div>
-          <div>
-            <label>Restock SKU &amp; Add Cases (Optional)</label>
-            <div class="row" style="gap:6px;">
-              <select id="supSkuSelect" style="margin-bottom:0;flex:1.4;"></select>
-              <input type="number" id="supCasesAdd" placeholder="Cases" style="margin-bottom:0;flex:0.8;" />
-            </div>
-          </div>
-        </div>
-        <button class="btn" onclick="addSupplierInvoice()">
-          <svg class="ico ico-sm"><use href="#i-box"/></svg>
-          <span>Record Invoice &amp; Restock</span>
-        </button>
-      </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span class="title-left">
-            <svg class="ico"><use href="#i-receipt"/></svg>
-            <span>Supplier Ledger</span>
-          </span>
-        </div>
+        <div class="card-title"><span>Customer Tabs &amp; VIP Ledger</span></div>
         <div style="overflow-x:auto;">
           <table>
             <thead>
-              <tr>
-                <th>Supplier / Ref</th>
-                <th>Amount (E)</th>
-                <th>Status</th>
-                <th>Action</th>
-              </tr>
+              <tr><th>Customer</th><th>Ref</th><th>Balance</th><th>Status</th><th>Action</th></tr>
             </thead>
-            <tbody id="supplierTableBody"></tbody>
+            <tbody id="crmBody"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- 5. SHIFT, SOPs & DATA VAULT -->
-    <section id="view-ops" class="view">
+    <!-- 5. P&L, EXPENSES & SHIFT SCHEDULE -->
+    <section id="view-pnl" class="view">
       <div class="card">
-        <div class="card-title">
-          <span class="title-left">
-            <svg class="ico"><use href="#i-wallet"/></svg>
-            <span>Shift Cash Reconciliation &amp; Expense Log</span>
-          </span>
-        </div>
-        <div class="grid-2">
-          <div>
-            <label>Opening Float (E)</label>
-            <input type="number" step="0.01" id="shiftOpeningFloat" onchange="saveState();renderOps();" />
-          </div>
-          <div>
-            <label>Counted Physical Cash in Drawer (E)</label>
-            <input type="number" step="0.01" id="shiftCountedCash" onchange="saveState();renderOps();" />
-          </div>
-        </div>
-        <div class="card" style="background:var(--navy-elevated);margin-bottom:10px;">
-          <div class="row" style="justify-content:space-between;font-size:12px;">
-            <span>Expected Cash (Float + Cash Sales - Cash Expenses)</span>
-            <strong id="expectedCashVal">E 0.00</strong>
-          </div>
-          <div class="row" style="justify-content:space-between;font-size:13px;margin-top:6px;">
-            <span>Cash Variance (Counted - Expected)</span>
-            <strong id="cashVarianceVal">E 0.00</strong>
-          </div>
-        </div>
-
-        <label>Log Operational Expense (Charcoal, Wood, Cleaning, Wages)</label>
+        <div class="card-title"><span>Profit &amp; Loss + Log Expense</span></div>
+        <div id="pnlSummary" class="kpi-sub" style="margin-bottom:10px;"></div>
         <div class="row" style="gap:6px;">
-          <input type="text" id="expDesc" placeholder="Braai charcoal &amp; wood" style="margin-bottom:0;flex:1.4;" />
-          <input type="number" step="0.01" id="expAmt" placeholder="E 320" style="margin-bottom:0;flex:0.8;" />
-          <button class="btn" onclick="addExpense()">
-            <svg class="ico ico-sm"><use href="#i-plus"/></svg>
-            <span>Add</span>
-          </button>
+          <input type="text" id="expDesc" placeholder="Expense (e.g. Charcoal, Ice, Staff)" style="margin-bottom:0;flex:1.4;" />
+          <input type="number" step="0.01" id="expAmt" placeholder="Amount E" style="margin-bottom:0;flex:0.8;" />
+          <button class="btn" onclick="addExpense()">Add Expense</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title">
-          <span class="title-left">
-            <svg class="ico"><use href="#i-shield"/></svg>
-            <span>Daily CEO &amp; Shift SOP Checklist</span>
-          </span>
-        </div>
-        <div id="sopList"></div>
+        <div class="card-title"><span>Shift Schedule &amp; Checklist</span></div>
+        <div id="scheduleList"></div>
       </div>
 
       <div class="card">
-        <div class="card-title">
-          <span class="title-left">
-            <svg class="ico"><use href="#i-save"/></svg>
-            <span>Data Vault (Backup &amp; Restore)</span>
-          </span>
-        </div>
+        <div class="card-title"><span>Backup &amp; Restore JSON</span></div>
         <div class="row">
-          <button class="btn" onclick="exportBackupJson()">
-            <svg class="ico ico-sm"><use href="#i-save"/></svg>
-            <span>Copy JSON Backup</span>
-          </button>
-          <button class="btn-outline" onclick="shareExecutiveSummary()">
-            <svg class="ico ico-sm"><use href="#i-share"/></svg>
-            <span>Share Backup</span>
-          </button>
-          <button class="btn-outline" onclick="resetDemoData()">
-            <svg class="ico ico-sm"><use href="#i-refresh"/></svg>
-            <span>Reset Catalog</span>
-          </button>
+          <button class="btn-outline" onclick="exportBackup()">Export JSON</button>
+          <button class="btn-outline" onclick="importBackup()">Import JSON</button>
+          <button class="btn-outline" onclick="resetState()">Reset</button>
         </div>
-        <label style="margin-top:10px;">Paste JSON Backup to Restore</label>
-        <textarea id="restoreJsonBox" rows="3" placeholder="Paste exported JSON backup here..."></textarea>
-        <button class="btn-outline" onclick="importBackupJson()">
-          <svg class="ico ico-sm"><use href="#i-refresh"/></svg>
-          <span>Restore Backup</span>
-        </button>
+        <textarea id="backupBox" rows="3" style="margin-top:8px;" placeholder="JSON backup data..."></textarea>
       </div>
     </section>
   </div>
 
-  <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-view="ceo" onclick="switchView('ceo')">
-      <svg class="ico ico-lg"><use href="#i-crown"/></svg>
+    <button class="nav-btn active" data-view="dashboard" onclick="switchView('dashboard')">
+      <svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18h18l1.5-10.5-5.5 4L12 5 7 11.5l-5.5-4L3 18z"/><path d="M3 21h18"/></svg>
       <span>CEO</span>
     </button>
     <button class="nav-btn" data-view="pos" onclick="switchView('pos')">
-      <svg class="ico ico-lg"><use href="#i-receipt"/></svg>
+      <svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="15" y2="13"/></svg>
       <span>POS</span>
     </button>
-    <button class="nav-btn" data-view="stock" onclick="switchView('stock')">
-      <svg class="ico ico-lg"><use href="#i-beer"/></svg>
+    <button class="nav-btn" data-view="inventory" onclick="switchView('inventory')">
+      <svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/></svg>
       <span>Stock</span>
     </button>
-    <button class="nav-btn" data-view="suppliers" onclick="switchView('suppliers')">
-      <svg class="ico ico-lg"><use href="#i-truck"/></svg>
-      <span>Suppliers</span>
+    <button class="nav-btn" data-view="crm" onclick="switchView('crm')">
+      <svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+      <span>Tabs</span>
     </button>
-    <button class="nav-btn" data-view="ops" onclick="switchView('ops')">
-      <svg class="ico ico-lg"><use href="#i-shield"/></svg>
-      <span>Shift/SOP</span>
+    <button class="nav-btn" data-view="pnl" onclick="switchView('pnl')">
+      <svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+      <span>P&amp;L / Shift</span>
     </button>
   </nav>
 
   <script>
-    const STORAGE_KEY = "PSG_GODMODE_SHISANYAMA_V1";
+    const STORAGE_KEY = "PSG_SHISANYAMA_ERP_MERGED_V1";
 
     const DEFAULT_STATE = {
       vatEnabled: false,
-      openingFloat: 500,
-      countedCash: 500,
       stock: [
         { id: "s1", name: "Beef Platter / Braai Cut", category: "Shisanyama", price: 95, cost: 52, qty: 25, caseSize: 1, deposit: 0, reorder: 8 },
         { id: "s2", name: "Pork Ribs / Wors Combo", category: "Shisanyama", price: 85, cost: 46, qty: 20, caseSize: 1, deposit: 0, reorder: 8 },
         { id: "s3", name: "Castle Lite Quart 750ml", category: "Beer & Cider", price: 28, cost: 19.5, qty: 48, caseSize: 12, deposit: 2.5, reorder: 12 },
         { id: "s4", name: "Sibebe / Carling Quart 750ml", category: "Beer & Cider", price: 26, cost: 18, qty: 36, caseSize: 12, deposit: 2.5, reorder: 12 },
         { id: "s5", name: "Savanna Dry / HunGold Can", category: "Beer & Cider", price: 24, cost: 15.5, qty: 48, caseSize: 24, deposit: 0, reorder: 12 },
-        { id: "s6", name: "2L Cooldrink / Braai Pap & Chakalaka", category: "Softs & Ice", price: 32, cost: 16, qty: 18, caseSize: 6, deposit: 0, reorder: 6 }
+        { id: "s6", name: "2L Cooldrink / Braai Pap", category: "Softs & Ice", price: 32, cost: 16, qty: 18, caseSize: 6, deposit: 0, reorder: 6 }
       ],
       cart: [],
       sales: [],
-      suppliers: [
-        { id: "sup1", name: "Tarvens Liquor Wholesalers", invoiceNo: "TRV-8821", amount: 3420, status: "Paid" }
-      ],
+      tabs: [],
       expenses: [],
-      sops: [
-        { id: "sop1", text: "Verify cold-room temperatures & quart crate count before opening", done: false },
-        { id: "sop2", text: "Confirm braai fire, meat freshness & scale weight calibration", done: false },
-        { id: "sop3", text: "Audit MoMo / Cash receipts against POS tickets at shift close", done: false },
-        { id: "sop4", text: "Lock premises, secure cash float & export daily backup", done: false }
+      schedule: [
+        { id: "sc1", text: "Cold-room stock & crate deposit check", done: false },
+        { id: "sc2", text: "Braai fire prep & meat temperature check", done: false },
+        { id: "sc3", text: "Settle open customer tabs & verify cash/MoMo", done: false },
+        { id: "sc4", text: "Print P&L summary & back up JSON", done: false }
       ]
     };
 
     let state = loadState();
-
-    function categoryIconId(cat) {
-      if (cat === "Shisanyama") return "i-flame";
-      if (cat === "Beer & Cider") return "i-beer";
-      return "i-cup";
-    }
 
     function loadState() {
       try {
@@ -932,25 +524,20 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function fmtE(val) {
-      const num = Number(val || 0);
-      return "E " + num.toFixed(2);
+    function fmtE(v) {
+      return "E " + Number(v || 0).toFixed(2);
     }
 
     function notify(msg) {
       if (window.PSGBridge && typeof window.PSGBridge.showToast === "function") {
         window.PSGBridge.showToast(msg);
-      } else {
-        console.log(msg);
       }
     }
 
     function switchView(viewName) {
-      document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.getElementById("view-" + viewName).classList.add("active");
-      document.querySelectorAll(".nav-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.view === viewName);
-      });
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === viewName));
       renderAll();
     }
 
@@ -958,132 +545,30 @@
       state.vatEnabled = !state.vatEnabled;
       saveState();
       renderAll();
-      notify(state.vatEnabled ? "VAT Mode Enabled (15%)" : "VAT Mode Off (0%)");
-    }
-
-    function renderAll() {
-      document.getElementById("vatLabelText").textContent = state.vatEnabled ? "VAT: ON (15%)" : "VAT: OFF (0%)";
-      document.getElementById("cartVatRow").style.display = state.vatEnabled ? "flex" : "none";
-      renderCeo();
-      renderPosMenu();
-      renderCart();
-      renderStock();
-      renderSuppliers();
-      renderOps();
-    }
-
-    function getTotals() {
-      let revenue = 0, cogs = 0, deposits = 0, cashRev = 0, digitalRev = 0;
-      for (const sale of state.sales) {
-        revenue += Number(sale.total || 0);
-        cogs += Number(sale.cogs || 0);
-        deposits += Number(sale.deposit || 0);
-        if (sale.method === "Cash") cashRev += Number(sale.total || 0);
-        else digitalRev += Number(sale.total || 0);
-      }
-      let expensesTotal = state.expenses.reduce((acc, e) => acc + Number(e.amount || 0), 0);
-      let netProfit = revenue - cogs - expensesTotal;
-      let margin = revenue > 0 ? (netProfit / revenue) * 100 : 0;
-      let payables = state.suppliers
-        .filter(s => s.status === "Credit")
-        .reduce((acc, s) => acc + Number(s.amount || 0), 0);
-      let lowStockItems = state.stock.filter(i => Number(i.qty) <= Number(i.reorder));
-      return { revenue, cogs, deposits, cashRev, digitalRev, expensesTotal, netProfit, margin, payables, lowStockItems };
-    }
-
-    function renderCeo() {
-      const t = getTotals();
-      document.getElementById("kpiRevenue").textContent = fmtE(t.revenue);
-      document.getElementById("kpiTxCount").textContent = `${state.sales.length} completed orders`;
-      document.getElementById("kpiNetProfit").textContent = fmtE(t.netProfit);
-      document.getElementById("kpiMargin").textContent = `${t.margin.toFixed(1)}% net margin`;
-      document.getElementById("kpiCashSplit").textContent = fmtE(t.cashRev);
-      document.getElementById("kpiDigitalSplit").textContent = `MoMo/Card: ${fmtE(t.digitalRev)}`;
-      document.getElementById("kpiPayables").textContent = fmtE(t.payables);
-      document.getElementById("kpiLowStock").textContent = `${t.lowStockItems.length} low-stock items`;
-
-      const alertsEl = document.getElementById("ceoAlertsList");
-      if (t.lowStockItems.length === 0) {
-        alertsEl.innerHTML = `<span class="text-ok"><svg class="ico ico-sm"><use href="#i-check"/></svg> All items above reorder threshold.</span>`;
-      } else {
-        alertsEl.innerHTML = t.lowStockItems.map(i =>
-          `<div style="margin-bottom:5px;"><span class="badge badge-bad"><svg class="ico ico-sm"><use href="#i-alert"/></svg> LOW</span> <strong>${escapeHtml(i.name)}</strong> — ${i.qty} units left (min ${i.reorder})</div>`
-        ).join("");
-      }
-
-      const tbody = document.getElementById("recentSalesBody");
-      if (state.sales.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">No sales recorded yet. Tap POS to ring up an order.</td></tr>`;
-      } else {
-        tbody.innerHTML = [...state.sales].reverse().slice(0, 12).map(s => `
-          <tr>
-            <td><strong>${escapeHtml(s.ref)}</strong><br><span style="color:var(--muted);font-size:10px;">${escapeHtml(s.time)}</span></td>
-            <td>${s.items.map(x => `${x.qty}× ${escapeHtml(x.name)}`).join(", ")}</td>
-            <td><span class="badge badge-ok">${escapeHtml(s.method)}</span></td>
-            <td><strong>${fmtE(s.total)}</strong></td>
-            <td><button class="btn-outline btn-sm" onclick="printReceiptById('${s.id}')"><svg class="ico ico-sm"><use href="#i-print"/></svg> Print</button></td>
-          </tr>
-        `).join("");
-      }
-    }
-
-    function renderPosMenu() {
-      const filter = document.getElementById("posCategoryFilter").value;
-      const grid = document.getElementById("posMenuGrid");
-      const list = state.stock.filter(i => filter === "ALL" || i.category === filter);
-      grid.innerHTML = list.map(item => `
-        <button class="menu-item" onclick="addToCart('${item.id}')">
-          <div class="menu-top">
-            <span class="menu-name">${escapeHtml(item.name)}</span>
-            <svg class="ico ico-gold"><use href="#${categoryIconId(item.category)}"/></svg>
-          </div>
-          <div class="menu-price">${fmtE(item.price)}${item.deposit > 0 ? ` <span style="font-size:10px;color:var(--muted);">(+${fmtE(item.deposit)} dep)</span>` : ""}</div>
-          <div class="menu-stock"><svg class="ico ico-sm"><use href="#i-box"/></svg> Stock: ${item.qty} units</div>
-        </button>
-      `).join("");
+      notify(state.vatEnabled ? "VAT 15% Enabled" : "VAT Off");
     }
 
     function addToCart(itemId) {
       const sku = state.stock.find(s => s.id === itemId);
-      if (!sku) return;
-      if (sku.qty <= 0) {
-        notify("Out of stock: " + sku.name);
+      if (!sku || sku.qty <= 0) {
+        notify("Out of stock");
         return;
       }
       const existing = state.cart.find(c => c.id === itemId);
       if (existing) {
-        if (existing.qty >= sku.qty) {
-          notify("Reached available stock for " + sku.name);
-          return;
-        }
+        if (existing.qty >= sku.qty) return;
         existing.qty += 1;
       } else {
-        state.cart.push({
-          id: sku.id,
-          name: sku.name,
-          price: Number(sku.price),
-          cost: Number(sku.cost),
-          deposit: Number(sku.deposit || 0),
-          qty: 1
-        });
+        state.cart.push({ id: sku.id, name: sku.name, price: Number(sku.price), cost: Number(sku.cost), deposit: Number(sku.deposit || 0), qty: 1 });
       }
       saveState();
       renderCart();
     }
 
-    function changeCartQty(itemId, delta) {
-      const idx = state.cart.findIndex(c => c.id === itemId);
-      if (idx === -1) return;
-      const sku = state.stock.find(s => s.id === itemId);
-      const nextQty = state.cart[idx].qty + delta;
-      if (nextQty <= 0) {
-        state.cart.splice(idx, 1);
-      } else if (sku && nextQty > sku.qty) {
-        notify("Only " + sku.qty + " in stock");
-        return;
-      } else {
-        state.cart[idx].qty = nextQty;
-      }
+    function removeCartIdx(idx) {
+      if (idx < 0 || idx >= state.cart.length) return;
+      if (state.cart[idx].qty > 1) state.cart[idx].qty -= 1;
+      else state.cart.splice(idx, 1);
       saveState();
       renderCart();
     }
@@ -1094,375 +579,316 @@
       renderCart();
     }
 
-    function computeCartSummary() {
+    function calcTicket() {
       let subtotal = 0, deposit = 0, cogs = 0;
-      for (const item of state.cart) {
-        subtotal += item.price * item.qty;
-        deposit += item.deposit * item.qty;
-        cogs += item.cost * item.qty;
+      for (const c of state.cart) {
+        subtotal += c.price * c.qty;
+        deposit += c.deposit * c.qty;
+        cogs += c.cost * c.qty;
       }
       const vat = state.vatEnabled ? subtotal * 0.15 : 0;
       const total = subtotal + deposit + vat;
       return { subtotal, deposit, vat, total, cogs };
     }
 
-    function renderCart() {
-      const container = document.getElementById("cartItemsList");
+    function checkout(shouldPrint) {
       if (state.cart.length === 0) {
-        container.innerHTML = `<div class="kpi-sub">No items in current ticket.</div>`;
-      } else {
-        container.innerHTML = state.cart.map(item => `
-          <div class="cart-line">
-            <div>
-              <strong>${escapeHtml(item.name)}</strong><br>
-              <span style="color:var(--muted);">${fmtE(item.price)} each</span>
-            </div>
-            <div class="row" style="gap:4px;">
-              <button class="btn-outline btn-sm" onclick="changeCartQty('${item.id}', -1)"><svg class="ico ico-sm"><use href="#i-minus"/></svg></button>
-              <span style="min-width:20px;text-align:center;font-weight:700;">${item.qty}</span>
-              <button class="btn-outline btn-sm" onclick="changeCartQty('${item.id}', 1)"><svg class="ico ico-sm"><use href="#i-plus"/></svg></button>
-            </div>
-            <strong>${fmtE(item.price * item.qty)}</strong>
-          </div>
-        `).join("");
-      }
-      const s = computeCartSummary();
-      document.getElementById("cartSubtotal").textContent = fmtE(s.subtotal);
-      document.getElementById("cartDeposit").textContent = fmtE(s.deposit);
-      document.getElementById("cartVat").textContent = fmtE(s.vat);
-      document.getElementById("cartTotal").textContent = fmtE(s.total);
-    }
-
-    function checkoutOrder(shouldPrint) {
-      if (state.cart.length === 0) {
-        notify("Add items to the ticket first");
+        notify("Ticket is empty");
         return;
       }
-      const s = computeCartSummary();
+      const t = calcTicket();
+      const customer = document.getElementById("posCustomer").value.trim() || "Walk-In";
       const method = document.getElementById("posPayMethod").value;
-      const customerRef = document.getElementById("posCustomerRef").value.trim() || "Walk-In / Counter";
       const now = new Date();
       const ref = "PSG-" + now.getTime().toString().slice(-6);
 
-      for (const item of state.cart) {
-        const sku = state.stock.find(x => x.id === item.id);
-        if (sku) {
-          sku.qty = Math.max(0, Number(sku.qty) - Number(item.qty));
-        }
+      for (const c of state.cart) {
+        const sku = state.stock.find(x => x.id === c.id);
+        if (sku) sku.qty = Math.max(0, Number(sku.qty) - Number(c.qty));
       }
 
-      const saleRecord = {
+      const sale = {
         id: "sale_" + now.getTime(),
         ref,
         time: now.toLocaleString(),
-        customer: customerRef,
+        customer,
         method,
         items: JSON.parse(JSON.stringify(state.cart)),
-        subtotal: s.subtotal,
-        deposit: s.deposit,
-        vat: s.vat,
-        total: s.total,
-        cogs: s.cogs
+        subtotal: t.subtotal,
+        deposit: t.deposit,
+        vat: t.vat,
+        total: t.total,
+        cogs: t.cogs
       };
 
-      state.sales.push(saleRecord);
+      state.sales.push(sale);
+      if (method === "Tab") {
+        state.tabs.unshift({ id: "tab_" + now.getTime(), customer, ref, amount: t.total, settled: false });
+      }
+
       state.cart = [];
-      document.getElementById("posCustomerRef").value = "";
+      document.getElementById("posCustomer").value = "";
       saveState();
       renderAll();
-      notify(`Sale ${ref} recorded (${fmtE(saleRecord.total)})`);
-
-      if (shouldPrint) {
-        printSaleReceipt(saleRecord);
-      }
+      notify("Recorded " + ref);
+      if (shouldPrint) printSale(sale);
     }
 
-    function addStockItem() {
-      const name = document.getElementById("skName").value.trim();
-      const category = document.getElementById("skCategory").value;
-      const price = parseFloat(document.getElementById("skPrice").value);
-      const cost = parseFloat(document.getElementById("skCost").value);
-      const qty = parseInt(document.getElementById("skQty").value, 10);
-      const caseSize = Math.max(1, parseInt(document.getElementById("skCaseSize").value, 10) || 1);
-      const deposit = parseFloat(document.getElementById("skDeposit").value) || 0;
-      const reorder = parseInt(document.getElementById("skReorder").value, 10) || 5;
-
-      if (!name || isNaN(price) || isNaN(cost) || isNaN(qty)) {
-        notify("Enter item name, price, cost, and stock quantity");
-        return;
-      }
-
-      state.stock.push({
-        id: "sk_" + Date.now(),
-        name, category, price, cost, qty, caseSize, deposit, reorder
-      });
-
-      ["skName", "skPrice", "skCost", "skQty", "skCaseSize", "skDeposit", "skReorder"].forEach(id => {
-        document.getElementById(id).value = "";
-      });
-
+    function addInventoryItem() {
+      const name = document.getElementById("invName").value.trim();
+      const category = document.getElementById("invCat").value;
+      const price = parseFloat(document.getElementById("invPrice").value);
+      const cost = parseFloat(document.getElementById("invCost").value);
+      const qty = parseInt(document.getElementById("invQty").value, 10);
+      const caseSize = Math.max(1, parseInt(document.getElementById("invCase").value, 10) || 1);
+      const deposit = parseFloat(document.getElementById("invDep").value) || 0;
+      if (!name || isNaN(price) || isNaN(cost) || isNaN(qty)) return;
+      state.stock.push({ id: "s_" + Date.now(), name, category, price, cost, qty, caseSize, deposit, reorder: 8 });
+      ["invName", "invPrice", "invCost", "invQty", "invCase", "invDep"].forEach(id => { document.getElementById(id).value = ""; });
       saveState();
       renderAll();
-      notify("Added " + name);
     }
 
     function adjustStock(id, delta) {
-      const item = state.stock.find(x => x.id === id);
-      if (!item) return;
-      item.qty = Math.max(0, Number(item.qty) + delta);
+      const sku = state.stock.find(x => x.id === id);
+      if (!sku) return;
+      sku.qty = Math.max(0, Number(sku.qty) + delta);
       saveState();
       renderAll();
     }
 
-    function renderStock() {
-      const tbody = document.getElementById("stockTableBody");
-      tbody.innerHTML = state.stock.map(item => {
-        const cases = item.caseSize > 1 ? ` (${(item.qty / item.caseSize).toFixed(1)} cs)` : "";
-        const low = item.qty <= item.reorder;
-        return `
-          <tr>
-            <td><strong><svg class="ico ico-sm ico-gold"><use href="#${categoryIconId(item.category)}"/></svg> ${escapeHtml(item.name)}</strong><br><span style="color:var(--muted);font-size:10px;">${escapeHtml(item.category)}</span></td>
-            <td><span class="${low ? "text-bad" : "text-ok"}" style="font-weight:700;">${item.qty}</span>${cases}</td>
-            <td>${fmtE(item.cost)} / <strong class="text-gold">${fmtE(item.price)}</strong></td>
-            <td>${item.deposit > 0 ? fmtE(item.deposit) : "-"}</td>
-            <td>
-              <button class="btn-outline btn-sm" onclick="adjustStock('${item.id}', -1)"><svg class="ico ico-sm"><use href="#i-minus"/></svg>1</button>
-              <button class="btn-outline btn-sm" onclick="adjustStock('${item.id}', 1)"><svg class="ico ico-sm"><use href="#i-plus"/></svg>1</button>
-              <button class="btn-outline btn-sm" onclick="adjustStock('${item.id}', ${item.caseSize})"><svg class="ico ico-sm"><use href="#i-box"/></svg>+Cs</button>
-            </td>
-          </tr>
-        `;
-      }).join("");
-
-      const sel = document.getElementById("supSkuSelect");
-      sel.innerHTML = `<option value="">-- Optional SKU Restock --</option>` +
-        state.stock.map(s => `<option value="${s.id}">${escapeHtml(s.name)} (pack ${s.caseSize})</option>`).join("");
-    }
-
-    function addSupplierInvoice() {
-      const name = document.getElementById("supName").value.trim();
-      const invoiceNo = document.getElementById("supInvoiceNo").value.trim() || "INV-" + Date.now().toString().slice(-4);
-      const amount = parseFloat(document.getElementById("supAmount").value);
-      const status = document.getElementById("supStatus").value;
-      const skuId = document.getElementById("supSkuSelect").value;
-      const casesAdd = parseInt(document.getElementById("supCasesAdd").value, 10) || 0;
-
-      if (!name || isNaN(amount)) {
-        notify("Enter supplier name and invoice amount");
-        return;
-      }
-
-      if (skuId && casesAdd > 0) {
-        const sku = state.stock.find(x => x.id === skuId);
-        if (sku) {
-          sku.qty = Number(sku.qty) + (casesAdd * Math.max(1, Number(sku.caseSize || 1)));
-        }
-      }
-
-      state.suppliers.unshift({
-        id: "sup_" + Date.now(),
-        name, invoiceNo, amount, status
-      });
-
-      document.getElementById("supName").value = "";
-      document.getElementById("supInvoiceNo").value = "";
-      document.getElementById("supAmount").value = "";
-      document.getElementById("supCasesAdd").value = "";
-
+    function settleTab(id) {
+      const tab = state.tabs.find(t => t.id === id);
+      if (!tab) return;
+      tab.settled = true;
       saveState();
       renderAll();
-      notify("Supplier invoice saved");
-    }
-
-    function toggleSupplierStatus(id) {
-      const sup = state.suppliers.find(s => s.id === id);
-      if (!sup) return;
-      sup.status = sup.status === "Paid" ? "Credit" : "Paid";
-      saveState();
-      renderAll();
-    }
-
-    function renderSuppliers() {
-      const tbody = document.getElementById("supplierTableBody");
-      tbody.innerHTML = state.suppliers.map(s => `
-        <tr>
-          <td><strong><svg class="ico ico-sm ico-gold"><use href="#i-truck"/></svg> ${escapeHtml(s.name)}</strong><br><span style="color:var(--muted);font-size:10px;">${escapeHtml(s.invoiceNo)}</span></td>
-          <td><strong>${fmtE(s.amount)}</strong></td>
-          <td><span class="badge ${s.status === "Paid" ? "badge-ok" : "badge-warn"}">${s.status}</span></td>
-          <td><button class="btn-outline btn-sm" onclick="toggleSupplierStatus('${s.id}')"><svg class="ico ico-sm"><use href="#i-refresh"/></svg> Mark ${s.status === "Paid" ? "Credit" : "Paid"}</button></td>
-        </tr>
-      `).join("");
+      notify("Tab settled for " + tab.customer);
     }
 
     function addExpense() {
       const desc = document.getElementById("expDesc").value.trim();
       const amount = parseFloat(document.getElementById("expAmt").value);
-      if (!desc || isNaN(amount)) {
-        notify("Enter expense description and amount");
-        return;
-      }
-      state.expenses.push({ id: "exp_" + Date.now(), desc, amount, time: new Date().toLocaleTimeString() });
+      if (!desc || isNaN(amount)) return;
+      state.expenses.push({ id: "exp_" + Date.now(), desc, amount });
       document.getElementById("expDesc").value = "";
       document.getElementById("expAmt").value = "";
       saveState();
       renderAll();
-      notify("Expense recorded");
     }
 
-    function renderOps() {
-      document.getElementById("shiftOpeningFloat").value = state.openingFloat;
-      document.getElementById("shiftCountedCash").value = state.countedCash;
-      state.openingFloat = parseFloat(document.getElementById("shiftOpeningFloat").value) || 0;
-      state.countedCash = parseFloat(document.getElementById("shiftCountedCash").value) || 0;
+    function toggleSched(id) {
+      const item = state.schedule.find(s => s.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      saveState();
+      renderAll();
+    }
 
-      const cashSales = state.sales.filter(s => s.method === "Cash").reduce((a, b) => a + Number(b.total || 0), 0);
-      const cashExpenses = state.expenses.reduce((a, b) => a + Number(b.amount || 0), 0);
-      const expectedCash = state.openingFloat + cashSales - cashExpenses;
-      const variance = state.countedCash - expectedCash;
+    function getMetrics() {
+      let revenue = 0, cogs = 0;
+      for (const s of state.sales) {
+        revenue += Number(s.total || 0);
+        cogs += Number(s.cogs || 0);
+      }
+      const expenses = state.expenses.reduce((a, b) => a + Number(b.amount || 0), 0);
+      const net = revenue - cogs - expenses;
+      const margin = revenue > 0 ? (net / revenue) * 100 : 0;
+      const openTabsList = state.tabs.filter(t => !t.settled);
+      const openTabsTotal = openTabsList.reduce((a, b) => a + Number(b.amount || 0), 0);
+      const lowStockCount = state.stock.filter(i => Number(i.qty) <= Number(i.reorder)).length;
+      const schedDone = state.schedule.filter(x => x.done).length;
+      return { revenue, cogs, expenses, net, margin, openTabsList, openTabsTotal, lowStockCount, schedDone };
+    }
 
-      document.getElementById("expectedCashVal").textContent = fmtE(expectedCash);
-      const varEl = document.getElementById("cashVarianceVal");
-      varEl.textContent = fmtE(variance);
-      varEl.className = Math.abs(variance) < 0.01 ? "text-ok" : "text-bad";
+    function renderDashboard() {
+      const m = getMetrics();
+      document.getElementById("dashRevenue").textContent = fmtE(m.revenue);
+      document.getElementById("dashTxCount").textContent = `${state.sales.length} completed sales`;
+      document.getElementById("dashNet").textContent = fmtE(m.net);
+      document.getElementById("dashMargin").textContent = `${m.margin.toFixed(1)}% margin`;
+      document.getElementById("dashOpenTabs").textContent = fmtE(m.openTabsTotal);
+      document.getElementById("dashTabCount").textContent = `${m.openTabsList.length} open tabs`;
+      document.getElementById("dashLowStock").textContent = String(m.lowStockCount);
+      document.getElementById("dashSchedDone").textContent = `${m.schedDone}/${state.schedule.length} shift tasks done`;
 
-      document.getElementById("sopList").innerHTML = state.sops.map(sop => `
-        <div class="sop-item">
-          <input type="checkbox" ${sop.done ? "checked" : ""} onchange="toggleSop('${sop.id}')" />
-          <span style="${sop.done ? "text-decoration:line-through;color:var(--muted);" : ""}">${escapeHtml(sop.text)}</span>
+      const tbody = document.getElementById("dashRecentSales");
+      if (state.sales.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">No sales yet. Open POS to record an order.</td></tr>`;
+      } else {
+        tbody.innerHTML = [...state.sales].reverse().slice(0, 10).map(s => `
+          <tr>
+            <td><strong>${esc(s.ref)}</strong><br><span style="color:var(--muted);font-size:10px;">${esc(s.time)}</span></td>
+            <td>${s.items.map(i => `${i.qty}× ${esc(i.name)}`).join(", ")}</td>
+            <td><span class="badge badge-ok">${esc(s.method)}</span></td>
+            <td><strong>${fmtE(s.total)}</strong></td>
+            <td><button class="btn-outline btn-sm" onclick="printSaleById('${s.id}')">Print</button></td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    function renderPOS() {
+      const filter = document.getElementById("posCategoryFilter").value;
+      const grid = document.getElementById("posMenuGrid");
+      const items = state.stock.filter(i => filter === "ALL" || i.category === filter);
+      grid.innerHTML = items.map(i => `
+        <button class="menu-item" onclick="addToCart('${i.id}')">
+          <div class="menu-top">
+            <span class="menu-name">${esc(i.name)}</span>
+            <svg class="ico ico-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="menu-price">${fmtE(i.price)}</div>
+          <div class="menu-stock">Stock: ${i.qty}</div>
+        </button>
+      `).join("");
+    }
+
+    function renderCart() {
+      const el = document.getElementById("cartLines");
+      if (state.cart.length === 0) {
+        el.innerHTML = `<div class="kpi-sub">No items selected.</div>`;
+      } else {
+        el.innerHTML = state.cart.map((c, idx) => `
+          <div class="cart-line">
+            <div><strong>${esc(c.name)}</strong><br><span style="color:var(--muted);">${c.qty} × ${fmtE(c.price)}</span></div>
+            <div class="row" style="gap:4px;">
+              <button class="btn-outline btn-sm" onclick="removeCartIdx(${idx})">-</button>
+              <strong>${fmtE(c.price * c.qty)}</strong>
+            </div>
+          </div>
+        `).join("");
+      }
+      const t = calcTicket();
+      document.getElementById("cartSubtotal").textContent = fmtE(t.subtotal);
+      document.getElementById("cartDeposit").textContent = fmtE(t.deposit);
+      document.getElementById("cartVat").textContent = fmtE(t.vat);
+      document.getElementById("cartTotal").textContent = fmtE(t.total);
+    }
+
+    function renderInventory() {
+      const tbody = document.getElementById("inventoryBody");
+      tbody.innerHTML = state.stock.map(i => {
+        const cs = i.caseSize > 1 ? ` (${(i.qty / i.caseSize).toFixed(1)} cs)` : "";
+        return `
+          <tr>
+            <td><strong>${esc(i.name)}</strong><br><span style="color:var(--muted);font-size:10px;">${esc(i.category)}</span></td>
+            <td><strong>${i.qty}</strong>${cs}</td>
+            <td>${fmtE(i.cost)} / <span class="text-gold">${fmtE(i.price)}</span></td>
+            <td>
+              <button class="btn-outline btn-sm" onclick="adjustStock('${i.id}', -1)">-1</button>
+              <button class="btn-outline btn-sm" onclick="adjustStock('${i.id}', 1)">+1</button>
+              <button class="btn-outline btn-sm" onclick="adjustStock('${i.id}', ${i.caseSize})">+Case</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderCRM() {
+      const tbody = document.getElementById("crmBody");
+      if (state.tabs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">No customer tabs recorded yet.</td></tr>`;
+      } else {
+        tbody.innerHTML = state.tabs.map(t => `
+          <tr>
+            <td><strong>${esc(t.customer)}</strong></td>
+            <td>${esc(t.ref)}</td>
+            <td><strong>${fmtE(t.amount)}</strong></td>
+            <td><span class="badge ${t.settled ? "badge-ok" : "badge-warn"}">${t.settled ? "Settled" : "Open"}</span></td>
+            <td>${t.settled ? "-" : `<button class="btn btn-sm" onclick="settleTab('${t.id}')">Settle</button>`}</td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    function renderPnL() {
+      const m = getMetrics();
+      document.getElementById("pnlSummary").innerHTML =
+        `Revenue: <strong>${fmtE(m.revenue)}</strong> • COGS: <strong>${fmtE(m.cogs)}</strong> • Expenses: <strong>${fmtE(m.expenses)}</strong> • Net Profit: <strong class="text-ok">${fmtE(m.net)}</strong>`;
+    }
+
+    function renderSchedule() {
+      document.getElementById("scheduleList").innerHTML = state.schedule.map(s => `
+        <div class="sched-item">
+          <input type="checkbox" ${s.done ? "checked" : ""} onchange="toggleSched('${s.id}')" />
+          <span style="${s.done ? "text-decoration:line-through;color:var(--muted);" : ""}">${esc(s.text)}</span>
         </div>
       `).join("");
     }
 
-    function toggleSop(id) {
-      const sop = state.sops.find(x => x.id === id);
-      if (!sop) return;
-      sop.done = !sop.done;
-      saveState();
-      renderOps();
+    function renderAll() {
+      document.getElementById("vatLabelText").textContent = state.vatEnabled ? "VAT: ON (15%)" : "VAT: OFF (0%)";
+      document.getElementById("cartVatRow").style.display = state.vatEnabled ? "flex" : "none";
+      renderDashboard();
+      renderPOS();
+      renderCart();
+      renderInventory();
+      renderCRM();
+      renderPnL();
+      renderSchedule();
     }
 
-    function printReceiptById(saleId) {
-      const sale = state.sales.find(s => s.id === saleId);
-      if (sale) printSaleReceipt(sale);
+    function printSaleById(id) {
+      const sale = state.sales.find(s => s.id === id);
+      if (sale) printSale(sale);
     }
 
-    function printSaleReceipt(sale) {
-      const linesHtml = sale.items.map(i =>
-        `<tr><td>${i.qty} × ${escapeHtml(i.name)}</td><td style="text-align:right;">${fmtE(i.price * i.qty)}</td></tr>`
-      ).join("");
-
-      const html = `
-        <html><body style="font-family:monospace;padding:18px;color:#111;">
-          <h2 style="margin:0;">PSG SHISANYAMA &amp; BEER SPOT</h2>
-          <div>ProMaestro Solutions Group PSG (Pty) Ltd</div>
-          <div>Ref: ${escapeHtml(sale.ref)} | ${escapeHtml(sale.time)}</div>
-          <div>Customer: ${escapeHtml(sale.customer)} | Pay: ${escapeHtml(sale.method)}</div>
-          <hr/>
-          <table style="width:100%;font-size:13px;">${linesHtml}</table>
-          <hr/>
-          <div>Subtotal: ${fmtE(sale.subtotal)}</div>
-          <div>Bottle/Crate Deposit: ${fmtE(sale.deposit)}</div>
-          ${sale.vat > 0 ? `<div>VAT (15%): ${fmtE(sale.vat)}</div>` : ""}
-          <h3 style="margin:8px 0 0 0;">TOTAL: ${fmtE(sale.total)}</h3>
-          <p style="font-size:11px;margin-top:14px;">Thank you for supporting PSG — Built for Excellence.</p>
-        </body></html>
-      `;
-      triggerPrint(html, "PSG_Receipt_" + sale.ref);
+    function printSale(sale) {
+      const rows = sale.items.map(i => `<tr><td>${i.qty} × ${esc(i.name)}</td><td style="text-align:right;">${fmtE(i.price * i.qty)}</td></tr>`).join("");
+      const html = `<html><body style="font-family:monospace;padding:18px;color:#111;"><h2>PSG SHISANYAMA &amp; BEER SPOT</h2><div>Ref: ${esc(sale.ref)} | ${esc(sale.time)}</div><div>Customer: ${esc(sale.customer)} | Pay: ${esc(sale.method)}</div><hr/><table style="width:100%;font-size:13px;">${rows}</table><hr/><h3>TOTAL: ${fmtE(sale.total)}</h3></body></html>`;
+      sendPrint(html, "PSG_Receipt_" + sale.ref);
     }
 
-    function printExecutiveReport() {
-      const t = getTotals();
-      const html = `
-        <html><body style="font-family:sans-serif;padding:20px;color:#111;">
-          <h1 style="margin:0;">PSG CEO Z-REPORT</h1>
-          <p>ProMaestro Solutions Group PSG • Generated ${new Date().toLocaleString()}</p>
-          <hr/>
-          <p><strong>Gross Revenue:</strong> ${fmtE(t.revenue)}</p>
-          <p><strong>COGS + Expenses:</strong> ${fmtE(t.cogs + t.expensesTotal)}</p>
-          <p><strong>Net Profit:</strong> ${fmtE(t.netProfit)} (${t.margin.toFixed(1)}%)</p>
-          <p><strong>Cash Sales:</strong> ${fmtE(t.cashRev)} | <strong>MoMo/Card:</strong> ${fmtE(t.digitalRev)}</p>
-          <p><strong>Open Supplier Payables:</strong> ${fmtE(t.payables)}</p>
-          <p><strong>Low-Stock Alerts:</strong> ${t.lowStockItems.length}</p>
-        </body></html>
-      `;
-      triggerPrint(html, "PSG_CEO_Z_Report");
+    function printPnLReport() {
+      const m = getMetrics();
+      const html = `<html><body style="font-family:sans-serif;padding:20px;color:#111;"><h1>PSG P&amp;L REPORT</h1><p>Generated ${new Date().toLocaleString()}</p><hr/><p><strong>Revenue:</strong> ${fmtE(m.revenue)}</p><p><strong>COGS:</strong> ${fmtE(m.cogs)}</p><p><strong>Expenses:</strong> ${fmtE(m.expenses)}</p><p><strong>Net Profit:</strong> ${fmtE(m.net)} (${m.margin.toFixed(1)}%)</p><p><strong>Open Tabs:</strong> ${fmtE(m.openTabsTotal)}</p></body></html>`;
+      sendPrint(html, "PSG_PnL_Report");
     }
 
-    function triggerPrint(html, jobName) {
+    function sendPrint(html, jobName) {
       if (window.PSGBridge && typeof window.PSGBridge.printHtmlDocument === "function") {
         window.PSGBridge.printHtmlDocument(html, jobName);
       } else {
         const w = window.open("", "_blank");
-        if (w) {
-          w.document.write(html);
-          w.document.close();
-          w.print();
-        }
+        if (w) { w.document.write(html); w.document.close(); w.print(); }
       }
     }
 
-    function shareExecutiveSummary() {
-      const t = getTotals();
-      const summary = [
-        "PSG SHISANYAMA & BEER SPOT — CEO BRIEF",
-        `Gross Revenue: ${fmtE(t.revenue)}`,
-        `Net Profit: ${fmtE(t.netProfit)} (${t.margin.toFixed(1)}%)`,
-        `Cash: ${fmtE(t.cashRev)} | MoMo/Card: ${fmtE(t.digitalRev)}`,
-        `Open Payables: ${fmtE(t.payables)}`,
-        `Low Stock Items: ${t.lowStockItems.length}`
-      ].join("\n");
-
+    function shareSummary() {
+      const m = getMetrics();
+      const text = `PSG Shisanyama & Beer Spot — CEO Brief\nRevenue: ${fmtE(m.revenue)}\nNet Profit: ${fmtE(m.net)} (${m.margin.toFixed(1)}%)\nOpen Tabs: ${fmtE(m.openTabsTotal)}`;
       if (window.PSGBridge && typeof window.PSGBridge.shareText === "function") {
-        window.PSGBridge.shareText("PSG CEO Brief", summary);
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(summary);
-        notify("CEO brief copied to clipboard");
+        window.PSGBridge.shareText("PSG CEO Brief", text);
       }
     }
 
-    function exportBackupJson() {
-      const payload = JSON.stringify(state, null, 2);
-      document.getElementById("restoreJsonBox").value = payload;
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(payload).catch(() => {});
-      }
-      if (window.PSGBridge && typeof window.PSGBridge.shareText === "function") {
-        window.PSGBridge.shareText("PSG ERP JSON Backup", payload);
-      } else {
-        notify("Backup JSON generated in box");
-      }
+    function exportBackup() {
+      document.getElementById("backupBox").value = JSON.stringify(state, null, 2);
+      notify("JSON backup ready");
     }
 
-    function importBackupJson() {
-      const raw = document.getElementById("restoreJsonBox").value.trim();
-      if (!raw) {
-        notify("Paste a JSON backup first");
-        return;
-      }
+    function importBackup() {
       try {
-        const parsed = JSON.parse(raw);
-        state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+        const raw = document.getElementById("backupBox").value.trim();
+        state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(raw));
         saveState();
         renderAll();
-        notify("Backup restored successfully");
+        notify("Backup restored");
       } catch (e) {
-        notify("Invalid JSON backup format");
+        notify("Invalid JSON");
       }
     }
 
-    function resetDemoData() {
+    function resetState() {
       state = JSON.parse(JSON.stringify(DEFAULT_STATE));
       saveState();
       renderAll();
-      notify("Reset to default PSG catalog");
+      notify("State reset");
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function esc(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     renderAll();
